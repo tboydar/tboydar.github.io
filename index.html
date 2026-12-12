@@ -1,12 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="tboydar 的互動作品與技術筆記。走進能源資料工廠、演練金融月結，也看看怎麼選擇 AI 代理的分工方式。">
+  <title>tboydar ｜ 工程作品與技術筆記</title>
+  <style>
+    :root { --ink:#122d36; --paper:#faf9f4; --rule:#bfcbc7; --accent:#a43618; }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.8 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif }
+    header,main,footer { width:min(1160px,90%); margin:auto }
+    header,footer,.section-title { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+    header,footer { padding:1.15rem 0; font-size:.93rem }
+    header { border-bottom:2px solid currentColor }
+    header strong { font:bold 1.4rem/1.4 ui-monospace,monospace; letter-spacing:-.06em }
+    header strong::before { content:""; display:inline-block; width:.7em; height:.7em; background:var(--accent); margin-right:.4em }
+    a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.32em }
+    a:hover { color:var(--accent); text-decoration-thickness:2px }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:5px }
+    .intro { padding:clamp(2rem,6vw,5rem) 0 2.8rem }
+    h1,h2,h3,p { margin:0 }
+    h1 { font-size:clamp(2.25rem,5.6vw,4.9rem); letter-spacing:-.045em; line-height:1.24; text-wrap:balance }
+    h1 span { display:inline-block }
+    .intro p { margin-top:1.15rem; max-width:43em; color:#436069 }
+    .section-title { border-top:1px solid var(--ink); padding:1rem 0 }
+    h2 { font-size:1.1rem }
+    .tag { font:600 .79rem/1.55 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.075em; color:var(--accent) }
+    .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,3.5rem) }
+    .shot { display:block; background:#e7efea; padding:5%; margin-bottom:1.25rem }
+    article+article .shot { background:#ebe6df }
+    .shot:hover img { outline:2px solid var(--accent) }
+    img { width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; object-position:top; display:block; box-shadow:0 5px 18px #10283120 }
+    h3 { margin:.4rem 0; line-height:1.36; font-size:clamp(1.35rem,2.1vw,2rem); letter-spacing:-.035em }
+    article p { color:#405861 }
+    .links { display:flex; flex-wrap:wrap; gap:.6rem 1.35rem; margin-top:1rem; font-size:.95rem; font-weight:600 }
+    .links a:first-child { color:var(--accent) }
+    section { margin-bottom:3.4rem }
+    ul { list-style:none; padding:0; margin:0 }
+    li { display:grid; grid-template-columns:32% 1fr; align-items:baseline; gap:1.2rem; border-top:1px solid var(--rule); padding:1.25rem 0 }
+    li a { font-weight:650 }
+    li span { color:#405861 }
+    footer { border-top:1px solid var(--ink) }
+    @media(max-width:760px) {
+      .pair,li { grid-template-columns:100% }
+      li { gap:.3rem }
+      .intro { padding-bottom:2rem }
+      .tag { font-size:.72rem }
+      section { margin-bottom:2.4rem }
+      body { font-size:16px }
+    }
+  </style>
 </head>
-<body>
-    hello world
+<body id="top">
+  <header><strong>tboydar</strong><a href="https://github.com/tboydar" lang="en">GitHub ↗</a></header>
+  <main>
+    <div class="intro">
+      <h1>用互動作品，<span>拆解工程決策。</span></h1>
+      <p>資料流中斷，哪個團隊該先收到通知？月結前同步失敗，工程師和財務主管各需要知道什麼？這裡有兩個用虛構資料搭建的情境，可以切換角色、操作系統，親自試一次。</p>
+    </div>
+    <section aria-labelledby="projects">
+      <div class="section-title"><h2 id="projects">互動作品</h2><span class="tag" lang="en">Selected projects</span></div>
+      <div class="pair">
+        <article>
+          <a class="shot" href="https://tboydar.github.io/energy-saas-rd-hub/"><img width="1440" height="900" src="https://raw.githubusercontent.com/tboydar/energy-saas-rd-hub/main/docs/screenshots/01-dashboard.png" alt="開啟能源 SaaS 展示，總覽畫面呈現 3D 工廠和團隊交付指標"></a>
+          <div class="tag" lang="en">01 / Engineering management</div>
+          <h3>能源 SaaS 研發管理中心</h3>
+          <p>在 3D 工廠點選沖壓機，查看負責小組和最近部署。接著模擬一次線上事件，從指派指揮官一路走到事後檢討。</p>
+          <div class="links"><a href="https://tboydar.github.io/energy-saas-rd-hub/">操作展示 ↗</a><a href="https://github.com/tboydar/energy-saas-rd-hub/blob/main/docs/demo-script.md">三分鐘導覽</a><a href="https://github.com/tboydar/energy-saas-rd-hub">原始碼</a></div>
+        </article>
+        <article>
+          <a class="shot" href="https://tboydar.github.io/fin-internal-systems-hub/"><img width="1280" height="2622" src="https://raw.githubusercontent.com/tboydar/fin-internal-systems-hub/main/docs/screenshots/01-overview-techlead.png" alt="開啟稜川金融展示，從技術主管的角度查看系統介面與月結風險"></a>
+          <div class="tag" lang="en">02 / Systems integration</div>
+          <h3>稜川金融系統整合中心</h3>
+          <p>啟動劇本 A，追蹤月結前沒有同步的 37 筆人事資料。切換財務主管與工程師的視角，再重送資料、確認對帳結果。</p>
+          <div class="links"><a href="https://tboydar.github.io/fin-internal-systems-hub/">操作展示 ↗</a><a href="https://github.com/tboydar/fin-internal-systems-hub/blob/main/docs/demo-script.md">三分鐘導覽</a><a href="https://github.com/tboydar/fin-internal-systems-hub">原始碼</a></div>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="notes">
+      <div class="section-title"><h2 id="notes">工具與技術筆記</h2><span class="tag" lang="en">Tools &amp; notes</span></div>
+      <ul>
+        <li><a href="https://tboydar.github.io/multi-agent-vs-single-agent-zh/">一個 AI 代理，還是一組？</a><span>從可拆分性、協調成本和驗收方式，判斷哪些任務值得分工。</span></li>
+        <li><a href="https://github.com/tboydar/show-llm-usage" lang="en">show-llm-usage</a><span>在 macOS 浮動視窗裡比較多個 AI 訂閱的剩餘額度和重設時間。</span></li>
+        <li><a href="https://tboydar.github.io/eugene-leetcode-26/">演算法的 3D 解題筆記</a><span>逐步播放區間合併和雙指標操作，觀察每一步如何改變陣列。</span></li>
+        <li><a href="https://github.com/tboydar/awesome-tech-leadership" lang="en">Awesome Tech Leadership</a><span>從架構決策、測試方法到 AI 工具治理，按團隊角色整理的雙語閱讀清單。</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer><a href="https://github.com/tboydar?tab=repositories">瀏覽所有公開專案 ↗</a><a href="#top">回頁首 ↑</a></footer>
 </body>
 </html>
