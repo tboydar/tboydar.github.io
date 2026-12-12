@@ -13,6 +13,7 @@
     header,main,footer { width:min(1160px,90%); margin:auto }
     header,footer,.section-title { display:flex; align-items:center; justify-content:space-between; gap:1rem }
     header,footer { padding:1.15rem 0; font-size:.93rem }
+    header nav { display:flex; flex-wrap:wrap; gap:.25rem 1rem; justify-content:flex-end }
     header { border-bottom:2px solid currentColor }
     header strong { font:bold 1.4rem/1.4 ui-monospace,monospace; letter-spacing:-.06em }
     header strong::before { content:""; display:inline-block; width:.7em; height:.7em; background:var(--accent); margin-right:.4em }
@@ -53,7 +54,7 @@
   </style>
 </head>
 <body id="top">
-  <header><strong>tboydar</strong><a href="https://github.com/tboydar" lang="en">GitHub ↗</a></header>
+  <header><strong>tboydar</strong><nav><a href="library/">研究索引</a><a href="https://github.com/tboydar" lang="en">GitHub ↗</a></nav></header>
   <main>
     <div class="intro">
       <h1>用互動作品，<span>拆解工程決策。</span></h1>
@@ -81,6 +82,7 @@
     <section aria-labelledby="notes">
       <div class="section-title"><h2 id="notes">工具與技術筆記</h2><span class="tag" lang="en">Tools &amp; notes</span></div>
       <ul>
+        <li><a href="library/">公開專案研究索引</a><span>在兩份搜尋結果裡，第二名怎麼贏過第一名？從六個問題出發，動手驗算，再回到專案查證。</span></li>
         <li><a href="https://tboydar.github.io/multi-agent-vs-single-agent-zh/">一個 AI 代理，還是一組？</a><span>從可拆分性、協調成本和驗收方式，判斷哪些任務值得分工。</span></li>
         <li><a href="https://github.com/tboydar/show-llm-usage" lang="en">show-llm-usage</a><span>在 macOS 浮動視窗裡比較多個 AI 訂閱的剩餘額度和重設時間。</span></li>
         <li><a href="https://tboydar.github.io/eugene-leetcode-26/">演算法的 3D 解題筆記</a><span>逐步播放區間合併和雙指標操作，觀察每一步如何改變陣列。</span></li>

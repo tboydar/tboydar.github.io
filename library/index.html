@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="從搜尋排序、資料對帳到介面測試，透過六個工程問題閱讀 tboydar 公開專案的繁體中文導讀、程式片段與參考資料。">
+  <title>研究索引 ｜ tboydar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#directory">跳至專案搜尋</a>
+  <header>
+    <a class="brand" href="../" aria-label="tboydar 作品集首頁">tboydar</a>
+    <nav><a href="../">作品集</a><a href="#directory">搜尋專案 ↓</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow" lang="en">Engineering notes &nbsp; / &nbsp; 2026.12</p>
+        <h1>研究索引<span>。</span></h1>
+        <p>挑一個問題，先猜猜答案，再打開專案核對。</p>
+      </div>
+      <div class="stats">
+        <div><strong id="total">388</strong> 篇導讀</div>
+        <div><a href="#directory">按主題搜尋 ↓</a></div>
+      </div>
+    </div>
+    <section class="lab" aria-label="六個工程問題">
+      <div class="choices" role="group" aria-label="選擇一個研究問題">
+        <button data-case="ranking" aria-pressed="true"><b>01</b>搜尋排序</button>
+        <button data-case="orders" aria-pressed="false"><b>02</b>訂單對帳</button>
+        <button data-case="alerts" aria-pressed="false"><b>03</b>事件追蹤</button>
+        <button data-case="layout" aria-pressed="false"><b>04</b>介面測試</button>
+        <button data-case="sources" aria-pressed="false"><b>05</b>來源查證</button>
+        <button data-case="history" aria-pressed="false"><b>06</b>版本比較</button>
+      </div>
+      <article id="lesson" aria-labelledby="question">
+        <div class="text">
+          <h2 id="question" aria-live="polite">第二名，怎麼贏過第一名？</h2>
+          <p id="body">片段 A 在向量搜尋排第二、關鍵字搜尋排第三。片段 B 只在向量搜尋排第一。用 RRF 融合排名時，每次命中都把 1 ÷（60 ＋ 名次）加到總分。試著拿掉 A 的第二次命中。</p>
+          <div class="links">
+            <a id="related" href="#directory">讀這組專案 ↓</a>
+            <a id="reference" href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion">Elastic 的 RRF 公式 ↗</a>
+          </div>
+        </div>
+        <div class="exercise" id="exercise"></div>
+      </article>
+    </section>
+    <section id="directory" aria-labelledby="catalog-title">
+      <div class="heading">
+        <h2 id="catalog-title">專案導讀</h2>
+        <a href="#about">怎麼讀這份索引？</a>
+      </div>
+      <form role="search" id="filters">
+        <label>關鍵字<input type="search" id="search" placeholder="試試「對帳」、RAG 或 Laravel" autocomplete="off"></label>
+        <label>收錄類別<select id="kind">
+          <option value="">所有專案</option>
+          <option value="project">非 Fork</option>
+          <option value="fork">Fork</option>
+          <option value="archived">上游已封存</option>
+          <option value="example">有延伸閱讀</option>
+        </select></label>
+        <label>主要語言<select id="language"><option value="">所有語言</option></select></label>
+        <button id="reset" type="reset">清除條件</button>
+      </form>
+      <div class="status">
+        <p role="status" id="count">正在讀取索引…</p>
+        <a id="permalink" href="#directory">分享這份清單</a>
+      </div>
+      <noscript>搜尋和驗算需要 JavaScript。也可以直接<a href="catalog.json">開啟全部導讀資料</a>。</noscript>
+      <div id="results"></div>
+      <button id="more" hidden>顯示更多</button>
+    </section>
+    <section id="about" aria-labelledby="method">
+      <h2 id="method">怎麼讀這份索引？</h2>
+      <div>
+        <p>2026 年 12 月 13 日整理。非 Fork 和 Fork 依 GitHub 的分類區分，原作者及使用條件請查各專案。點選主題標籤可橫向比較，同時輸入多個關鍵字會找出全部符合的項目。</p>
+        <p>「研讀位置」指向整理時閱讀的版本。「專案筆記」連到補充後的文件。上游發行資訊是整理時查到的紀錄，與這份 Fork 實際採用的版本可能不同。部分歷史資料只留背景說明。舊版專案以閱讀為主，請先確認授權與執行環境。</p>
+        <a href="catalog.json">開啟完整資料檔（JSON） ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../">← 作品集首頁</a><a href="#top">回頁首 ↑</a></footer>
+</body>
+</html>
