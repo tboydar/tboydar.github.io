@@ -1,93 +1,1483 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>共工小幫手｜Coworking Ops Lab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共工小幫手｜為 CollaPlay 構想的營運小幫手（概念提案）</title>
+<meta name="description" content="為 CollaPlay 構想的營運小幫手（概念提案）：以多樓層 3D 模型示範場地租借詢問、跨樓層容量推薦、回覆草稿、人工核准與工時估算。非 CollaPlay 官方服務。">
+<meta name="theme-color" content="#faf7f2">
+<link rel="canonical" href="https://tboydar.github.io/coworking-ops-lab-26/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="共工小幫手｜為 CollaPlay 構想的營運小幫手（概念提案）">
+<meta property="og:description" content="概念提案：從場地租借詢問、多樓層 3D 空間選擇到人工核准。非 CollaPlay 官方服務。">
+<meta property="og:url" content="https://tboydar.github.io/coworking-ops-lab-26/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="共工小幫手｜為 CollaPlay 構想的營運小幫手（概念提案）">
+<meta name="twitter:description" content="概念提案：從場地租借詢問、多樓層 3D 空間選擇到人工核准。非 CollaPlay 官方服務。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23172f3d%22%2F%3E%3Cpath%20d%3D%22M5%2011l11-6%2011%206v12l-11%205-11-5V11zm0%200l11%206%2011-6m-11%206v11%22%20fill%3D%22none%22%20stroke%3D%22%23f4efe4%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <style>
-:root{color-scheme:light;--navy:#122c38;--ink:#183540;--muted:#567078;--teal:#167368;--line:#dce6e5;--bg:#eef4f0;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}header{background:var(--navy);color:white;padding:36px 24px 54px}.wrap{max-width:1080px;margin:auto}.eyebrow{font-size:13px;letter-spacing:.14em;font-weight:700;color:#b2ddd0}h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:12px 0}header p{max-width:700px;color:#deede9;margin:12px 0 0}.badge{display:inline-block;background:#d1e9df;color:#175c50;padding:5px 10px;border-radius:50px;font-size:12px;font-weight:700}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 20px 30px;margin-top:-28px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 5px 22px #0d333b0b}.wide{grid-column:1/-1}.section{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.12em;margin:0}h2{font-size:22px;margin:5px 0 16px}label{display:block;font-weight:650;margin:10px 0 5px}select,input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:#f8fbf9;padding:10px;border:1px solid #b8cbc7;border-radius:8px}select,input,textarea,button{outline-offset:3px}textarea{min-height:190px;resize:vertical}button{font:inherit;font-weight:700;border:1px solid #167368;background:#167368;color:white;border-radius:8px;padding:10px 15px;cursor:pointer}button.secondary{background:white;color:#10665b}button:disabled{opacity:.48;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hint,small{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:15px;background:#eff8f3;border-radius:12px}.metric strong{font-size:28px;display:block;line-height:1.4}.metric span{font-size:13px;color:#365d55}.inquiry{background:#f4f7f7;border-left:4px solid #78b4a5;padding:12px 16px;margin:14px 0;border-radius:6px}.checks{padding-left:20px}.status{padding:10px 14px;border-radius:8px;background:#eef7f2;margin-top:12px;font-weight:650}.warn{background:#fff1d6;color:#784c02}#map{min-height:300px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#e9eee8;display:grid;place-items:center}#map canvas{width:100%;height:100%;display:block;touch-action:pan-y}.map-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}.room-list{display:grid;gap:8px;align-content:start}.room-choice{background:#f4f8f5;color:#193a40;border:1px solid #bccec6;text-align:left;font-weight:600}.room-choice[aria-pressed=true]{background:#d3eadc;border:2px solid #167368}.room-choice small{display:block}.map-legend{font-size:13px;color:#365d55;margin-top:10px}.fallback-plan{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:95%;padding:15px}.fallback-plan button{min-height:96px;font-size:14px}.fallback-plan button[aria-pressed=true]{outline:3px solid #17483a}footer{padding:4px 20px 30px;color:var(--muted);font-size:13px}.approval{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500}.approval input{width:19px;height:19px;flex:none;margin-top:3px}.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.layout{grid-template-columns:1fr;padding-inline:12px}.map-layout{grid-template-columns:1fr}.card{padding:20px}.grid{grid-template-columns:1fr}.num-grid{grid-template-columns:1fr 1fr}header{padding:28px 20px 48px}}
-</style>
+
+:root{color-scheme:light;--paper:#f4efe4;--paper2:#ebe4d5;--card:#fffdf7;--ink:#172f3d;--ink2:#294656;--muted:#53616a;--teal:#176d65;--teal-dark:#11574f;--mint:#dcebe3;--amber:#b96f22;--amber-light:#fbefe0;--line:#d8d0c0;--serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","PingFang TC",serif;--sans:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Noto Sans Mono CJK TC",monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(#172f3d08 1px,transparent 1px),linear-gradient(90deg,#172f3d08 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.65 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+button,input,textarea{font:inherit}button,a,input,textarea,summary{touch-action:manipulation}
+button{cursor:pointer;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid #b56b1d;outline-offset:3px}
+.wrap{width:min(1320px,100%);margin:auto;padding-inline:40px}
+.skip{position:fixed;top:-80px;left:16px;background:var(--ink);color:white;padding:10px 16px;z-index:100}.skip:focus{top:10px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h1,h2,h3,p{margin:0}h2{font-family:var(--serif);font-size:30px;line-height:1.3;font-weight:700;letter-spacing:.01em;margin:8px 0 12px}h3{font-size:15px;line-height:1.5}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;font-weight:750;font-size:18px}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;background:var(--ink);border-radius:8px;color:var(--paper)}
+.brand-en{border-left:1px solid #c6bda9;padding-left:12px;margin-left:2px;font:500 12px var(--mono);letter-spacing:.12em}
+.top-right{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--muted)}
+.top-right a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px}
+.hero{display:grid;grid-template-columns:.78fr 1.22fr;gap:36px;align-items:center;padding-top:36px;padding-bottom:38px}
+.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.13em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-family:var(--serif);font-size:clamp(42px,4.35vw,64px);line-height:1.23;letter-spacing:-.025em;font-weight:700;margin:24px 0 22px}
+h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+.lead{font-size:17px;line-height:1.9;color:#40515a;max-width:440px}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 20px;border:1px solid var(--ink);background:var(--ink);color:#fffdf7;border-radius:7px;font-size:14px;font-weight:650;line-height:1.3;text-decoration:none;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.btn:hover:not(:disabled){background:var(--teal);border-color:var(--teal)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:#bdb4a3}.btn.secondary:hover:not(:disabled){background:#fffdf7;border-color:var(--ink);color:var(--ink)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-facts div+div{border-left:1px solid var(--line);padding-left:20px}
+.hero-facts strong{display:block;font:500 28px/1.2 var(--mono);letter-spacing:-.04em}.hero-facts strong small{font-family:var(--sans);font-size:13px;letter-spacing:0;margin-left:4px}
+.hero-facts span{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.blueprint{margin:0;background:#ece6d8;border:1px solid #cfc6b4;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 22px 50px -30px #172f3d66,0 0 0 6px #f4efe480;min-width:0}
+.sheet-head,.sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;font-size:12px;position:relative;z-index:5}
+.sheet-head{border-bottom:1px solid #d5ccba;min-height:48px;font-weight:600}
+.sheet-code{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.sheet-foot{border-top:1px solid #d5ccba;background:#f7f2e8;padding:8px 12px 8px 18px}
+#map{position:relative;height:510px;overflow:hidden;background-color:#ece6d8;background-image:linear-gradient(#52666b12 1px,transparent 1px),linear-gradient(90deg,#52666b12 1px,transparent 1px),linear-gradient(#52666b12 1px,transparent 1px),linear-gradient(90deg,#52666b12 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px}
+#map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#map canvas:active{cursor:grabbing}
+#map.is-3d .fallback-plan{display:none}
+.label-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.room-label{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;min-width:44px;min-height:44px;transform-origin:bottom center;will-change:transform}
+.room-label-inner{display:flex;align-items:center;gap:9px;background:#fffdf7f2;border:1px solid #d0c7b5;border-radius:6px;padding:6px 9px;box-shadow:0 4px 12px #172f3d18;white-space:nowrap;font-size:12px;line-height:1.3;min-height:44px;transition:background .2s,color .2s}
+.room-label b{font-weight:700}.room-label .label-seats{color:var(--teal);font-weight:650;border-left:1px solid var(--line);padding-left:8px}
+.room-label::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:15px;background:var(--ink)}
+.room-label-inner::after{content:none}
+.room-label.selected .room-label-inner{background:var(--ink);color:#fffdf7;border-color:var(--ink)}
+.room-label.selected .label-seats{color:#f5cf91;border-color:#516675}
+.room-label.insufficient .room-label-inner{background:#e7e4dc;color:#626364;border-color:#c8c4b9;box-shadow:none}
+.room-label.insufficient .label-seats{color:#755b42}
+.room-label.selected.insufficient .room-label-inner{background:#754b22;color:#fff;border-color:#754b22}
+.room-label.selected.insufficient .label-seats{color:#fff}
+.room-label:hover .room-label-inner{border-color:var(--teal)}
+#map:not(.is-3d) .compass{display:none}
+.compass{position:absolute;right:16px;top:14px;width:36px;text-align:center;font:10px var(--mono);color:var(--muted);pointer-events:none}
+.compass svg{display:block;margin:2px auto 0}
+.sheet-code-bottom{position:absolute;bottom:12px;left:16px;font:10px var(--mono);letter-spacing:.08em;color:#5b625f;pointer-events:none}
+.map-hint{font-size:12px;color:var(--muted);line-height:1.4}
+#resetView{min-height:44px;min-width:44px;padding:6px 12px;font-size:12px;flex:none}
+#resetView:disabled{display:none}
+.fallback-plan{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:30px;position:relative}
+.plan-room{position:relative;border:1px solid #b8ae9b;border-top:5px solid #526671;border-left:5px solid #526671;background:var(--room-tint);padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-height:44px;border-radius:2px;transition:transform .2s,background .2s}
+.plan-room .plan-code{font:12px var(--mono);color:var(--muted)}
+.plan-room strong{font:700 22px/1.4 var(--serif);display:block}
+.plan-room .plan-seats{font-size:14px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+.plan-room[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px;box-shadow:0 8px 0 -2px #172f3d30;transform:translateY(-3px)}
+.plan-room.insufficient{background:#dddad2;color:#60615e;border-color:#aaa79e}
+.plan-room .plan-decor{position:absolute;right:14px;top:16px;opacity:.35}
+
+.flow{position:sticky;top:0;z-index:30;background:#f4efe4f5;backdrop-filter:blur(14px);border-block:1px solid var(--line)}
+.flow-inner{display:flex;align-items:center;gap:28px;min-height:76px}
+.flow-title{font-size:12px;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;line-height:1.4;min-width:70px}
+.flow-title span{font:500 12px var(--mono);color:var(--muted)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;flex:1}
+.steps li{position:relative;min-width:0}
+.steps li+li::before{content:"→";position:absolute;left:-5px;top:50%;transform:translate(-50%,-50%);color:#a49b89;font-size:13px;z-index:2}
+.steps a{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px;border-radius:6px;text-decoration:none;font-size:14px;color:var(--muted);transition:background .2s}
+.steps a:hover{background:#e9e2d3}
+.step-no{width:28px;height:28px;border:1px solid #b9b09f;border-radius:50%;display:grid;place-items:center;font:500 12px var(--mono);flex:none;transition:.2s}
+.steps a.done{color:var(--teal-dark);font-weight:650}.steps a.done .step-no{background:var(--teal);border-color:var(--teal);color:white}
+.steps a.current{color:var(--ink);font-weight:750;background:#fffdf7;box-shadow:inset 0 -2px 0 var(--amber)}
+.steps a.current .step-no{border-color:var(--amber);color:#8b5016;background:var(--amber-light)}
+
+main{padding-top:64px;padding-bottom:40px}
+.intro-row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.intro-row h2{margin:6px 0 0;font-size:36px}.intro-row>p{max-width:430px;color:var(--muted);font-size:14px}
+.workspace{display:grid;grid-template-columns:.86fr 1.14fr;gap:24px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;min-width:0;scroll-margin-top:100px}
+section:focus{outline:none}
+.card-desc{color:var(--muted);font-size:14px;margin-bottom:24px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:12px;font-size:13px;font-weight:700}
+.scenarios{display:grid;gap:10px}
+.scenario{position:relative;display:block;cursor:pointer;margin:0}
+.scenario input{position:absolute;opacity:0;width:1px;height:1px}
+.scenario-inner{display:grid;grid-template-columns:48px 1fr 22px;gap:14px;align-items:center;min-height:82px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#fffdf7;transition:background .18s,border-color .18s,box-shadow .18s}
+.scenario:hover .scenario-inner{border-color:#8b9d96;background:#faf7ee}
+.scenario-icon{width:48px;height:48px;border-radius:6px;background:#f0eadc;display:grid;place-items:center;color:var(--ink)}
+.scenario-icon svg{width:25px;height:25px}
+.scenario strong{display:block;font-size:16px;line-height:1.4}.scenario small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.radio-dot{width:18px;height:18px;border:1.5px solid #a9a08e;border-radius:50%;display:block}
+.scenario input:checked+.scenario-inner{border-color:var(--teal);background:#edf3eb;box-shadow:0 0 0 1px var(--teal)}
+.scenario input:checked+.scenario-inner .radio-dot{border:5px solid var(--teal);background:#fffdf7}
+.scenario input:checked+.scenario-inner .scenario-icon{background:var(--teal);color:white}
+.scenario input:focus-visible+.scenario-inner{outline:3px solid #b56b1d;outline-offset:3px}
+.sender{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.avatar{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:#e8e0cf;color:var(--ink);font-size:11px;font-weight:700}
+.inquiry{margin-top:24px}
+.bubble-in{background:#f1ece0;border-radius:2px 12px 12px 12px;padding:14px 16px;font-size:14px;line-height:1.8}
+.checks-wrap{margin-top:24px;padding-top:20px;border-top:1px dashed var(--line)}
+.checks{list-style:none;padding:0;margin:10px 0 0;counter-reset:check;display:grid;gap:7px}
+.checks li{counter-increment:check;display:flex;gap:10px;font-size:13px;color:#40515a}
+.checks li::before{content:"0" counter(check);font:11px/1.9 var(--mono);color:var(--teal)}
+.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}
+.recommend{display:flex;align-items:flex-start;gap:12px;background:#edf3eb;border:1px solid #cbded2;border-radius:8px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.recommend-icon{flex:none;color:var(--teal);margin-top:2px}
+.recommend strong{display:block}.recommend p{font-size:12px;color:var(--muted);margin-top:2px}
+.room-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.room-choice{text-align:left;border:1px solid var(--line);background:#fffdf7;border-radius:8px;padding:14px;min-height:120px;position:relative;transition:background .18s,border-color .18s,transform .18s;display:flex;flex-direction:column;gap:10px}
+.room-choice:hover{border-color:#879b91}
+.room-choice[aria-pressed=true]{border-color:var(--ink);background:#f0eee4;box-shadow:0 0 0 1px var(--ink)}
+.room-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.room-code{font:500 11px var(--mono);display:flex;align-items:center;gap:7px;color:var(--muted)}
+.swatch{width:9px;height:9px;border-radius:2px;background:var(--room-color)}
+.tag{font-size:11px;line-height:1.5;padding:2px 7px;border-radius:4px;background:#eee9de;color:#5b5549;white-space:nowrap}
+.tag.best{background:var(--mint);color:var(--teal-dark);font-weight:700}
+.tag.insufficient{background:#e5e2da;color:#625e55}
+.room-choice.insufficient{background:#f3f1eb;border-color:#e1ddd3}
+.room-choice.insufficient .swatch{background:#aaa8a0}
+.room-choice.insufficient .room-seats{color:#77756d}
+.room-choice.insufficient[aria-pressed=true]{border-color:#a86528;box-shadow:0 0 0 1px #a86528;background:#fff8ed}
+.room-name{font-weight:700;font-size:16px;line-height:1.3;display:block}
+.room-bottom{display:flex;justify-content:space-between;align-items:end;gap:8px;width:100%;margin-top:auto}
+.room-seats{font:500 23px/1.1 var(--mono);color:var(--ink)}.room-seats small{font:12px var(--sans);margin:0 3px;color:inherit}
+.room-meta{font-size:11px;color:var(--muted);text-align:right;line-height:1.5}
+.status{padding:12px 14px;border-radius:7px;background:#edf3eb;font-size:13px;line-height:1.7;margin-top:16px;color:#184f47}
+.status.warn{background:#fff0d9;color:#7d4514;border:1px solid #e8c99e}
+.status.neutral{background:#f1ece0;color:#40515a}
+#useRecommended{margin-top:10px;width:100%}
+.adjust{margin-top:16px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:650;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:20px var(--mono);color:var(--muted)}details[open]>summary::after{content:"−"}
+summary:focus-visible{outline-offset:0}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:6px}
+.field label{display:block;font-size:12px;font-weight:650;margin-bottom:7px;line-height:1.5}
+input[type=number]{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #bdb4a3;border-radius:6px;background:#fffdf7;color:var(--ink);font:500 18px var(--mono);font-variant-numeric:tabular-nums}
+input[type=number]:focus{border-color:var(--teal)}
+input[aria-invalid=true]{border-color:#a9442e;background:#fff5ef}
+
+.reply-card{margin-top:24px;display:grid;grid-template-columns:1.35fr .85fr;gap:0;padding:0;overflow:clip}
+.reply-main{padding:32px;min-width:0}
+.reply-side{padding:32px;background:#f0eadc;border-left:1px solid var(--line);display:flex;flex-direction:column;scroll-margin-top:100px}
+.chat{background:#f3efe5;border:1px solid #e1d9c9;border-radius:10px;overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#fffdf7;border-bottom:1px solid #e1d9c9;font-size:13px;font-weight:650}
+.chat-head span:last-child{font-size:11px;color:var(--muted);font-weight:400}
+.chat-body{padding:20px}
+.chat .bubble-in{background:#fffdf7;border:1px solid #e4dccb;max-width:88%}
+.composer{margin-top:22px;margin-left:24px}
+.composer-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--muted);font-weight:500}
+.composer-label span:first-child{font-weight:700;color:var(--teal)}
+.composer-box{border:1px solid #bdd3c7;background:#e5f0e8;border-radius:12px 2px 12px 12px;overflow:hidden;transition:border-color .2s,background .2s}
+.composer-box:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #176d6533}
+textarea{display:block;width:100%;min-height:250px;resize:vertical;border:0;background:transparent;padding:16px 18px;color:var(--ink);font:15px/1.85 var(--sans)}
+textarea:focus{outline:none}
+.composer-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 18px;border-top:1px solid #cadcd0}
+.composer-tools span{font-size:11px;color:#455c55}
+.text-btn{background:transparent;border:1px solid transparent;border-radius:6px;min-height:44px;padding:8px 12px;color:var(--teal-dark);font-size:13px;font-weight:650;white-space:nowrap}
+.text-btn:hover:not(:disabled){background:#ffffff80;border-color:#cadcd0}
+.text-btn:disabled{opacity:.4;cursor:not-allowed}
+.approved-chat .composer-box{border-color:#6ba99a}
+.approval-state{margin-top:8px;padding:22px;border:1px solid var(--line);border-radius:8px;background:#fffdf7;transition:background .2s,border-color .2s}
+.approval-symbol{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f2e5cd;color:#8d5925;margin-bottom:16px;transition:.2s}
+.approval-state h3{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.approval-state p{font-size:13px;color:var(--muted);line-height:1.8}
+.approval-state.approved{background:#dff0e5;border-color:#83b6a3}
+.approval-state.approved .approval-symbol{background:var(--teal);color:white}
+.approval-state.approved h3{color:var(--teal-dark)}
+.approval{display:flex;gap:12px;align-items:flex-start;margin:20px 0;padding:14px;border:1px solid #d5ccb9;border-radius:8px;background:#fffdf780;font-size:14px;line-height:1.65;cursor:pointer;min-height:44px}
+.approval input{appearance:none;width:22px;height:22px;flex:none;margin:1px 0 0;border:1.5px solid #8c897b;border-radius:4px;background:#fffdf7;display:grid;place-items:center;cursor:pointer}
+.approval input:checked{background:var(--teal);border-color:var(--teal)}
+.approval input:checked::after{content:"";width:6px;height:11px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.approval input:disabled{opacity:.45;cursor:not-allowed}
+.export-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.export-actions .btn{padding-inline:10px}
+#notice{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7;min-height:20px}
+.side-note{margin-top:auto;padding-top:20px;font-size:12px;color:var(--muted);line-height:1.8}
+#overrideWarning{margin-top:0;margin-bottom:16px}
+
+.impact{margin-top:24px;background:var(--ink);color:#f7f1e4;border-radius:10px;padding:40px;position:relative;overflow:hidden;isolation:isolate}
+.impact::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.impact .eyebrow{color:#e6bb7e}.impact h2{color:#fffdf7}.impact .card-desc{color:#c5d0d1;margin-bottom:0}
+.impact-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.impact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.impact-inputs{display:grid;gap:16px;align-content:start}
+.impact .field{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center}
+.impact .field label{color:#e1e5df;font-size:14px;margin:0;font-weight:500}
+.impact input{background:#ffffff0c;border-color:#6b818b;color:#fff;color-scheme:dark}
+.impact input[aria-invalid=true]{border-color:#f0a58c;background:#713f35}
+.impact-error{color:#ffd0b8;font-size:13px;min-height:0}
+.impact-note{border-top:1px solid #4a5d66;padding-top:18px;margin-top:8px;color:#bdc9cb;font-size:12px;line-height:1.8}
+.impact-results{border-left:1px solid #4a5d66;padding-left:40px;min-width:0}
+.big-metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
+.metric-label{font-size:13px;color:#cbd5d4;margin-bottom:8px}
+.big{font-family:var(--mono);font-size:clamp(52px,5.8vw,82px);font-weight:500;letter-spacing:-.065em;line-height:1.05;color:#f3c986;white-space:nowrap}
+.big .unit{font-family:var(--sans);font-size:20px;letter-spacing:0;margin-left:8px;font-weight:500;color:#f4efe4}
+.monthly{font-size:13px;color:#f4efe4;margin-bottom:8px}
+.big.secondary-big{color:#fffdf7}
+.assumption{font-size:11px;line-height:1.7;color:#bdc9cb;margin-top:-16px;margin-bottom:28px}
+.bars{display:grid;gap:18px}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:8px;color:#dce1da}
+.bar-label strong{font-family:var(--mono);font-weight:500}
+.bar-track{height:14px;background:#ffffff12;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:#9baaa9;border-radius:2px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-fill.after{background:#72b7a7}
+.impact-foot{margin-top:20px;display:flex;justify-content:space-between;gap:12px;color:#c5d0d1;font-size:12px}
+.impact :focus-visible{outline-color:#f3c986}
+footer{padding-block:28px 36px;color:var(--muted);font-size:12px;line-height:1.9}
+.footer-inner{border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:260px 1fr;gap:24px}
+footer strong{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+
+@media(min-width:1001px) and (max-height:820px){
+ .hero{padding-top:24px;padding-bottom:24px}#map{height:430px}h1{font-size:46px;margin:16px 0}.hero-facts{margin-top:24px;padding-top:16px}.hero-actions{margin-top:20px}
+}
+@media(max-width:1100px){
+ .wrap{padding-inline:24px}.hero{grid-template-columns:.85fr 1.15fr;gap:24px}
+ .workspace{grid-template-columns:1fr}.reply-card{grid-template-columns:1.2fr .8fr}
+ .card,.reply-main,.reply-side{padding:24px}
+ .steps a{padding-inline:10px;gap:6px;font-size:13px}.flow-title{display:none}
+ .room-label-inner{gap:5px;padding:5px 7px}.room-label .label-seats{padding-left:5px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .workspace{grid-template-columns:.9fr 1.1fr}
+}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:32px;gap:28px}
+ h1{font-size:52px;margin:18px 0 16px}.lead{max-width:600px}
+ .hero-facts{display:none}.hero-actions{margin-top:22px}
+ #map{height:440px}
+ .reply-card{grid-template-columns:1fr}.reply-side{border-left:0;border-top:1px solid var(--line)}
+ .impact-grid{grid-template-columns:1fr;gap:28px}.impact-results{border-left:0;border-top:1px solid #4a5d66;padding:28px 0 0}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:82px}
+ .wrap{padding-inline:16px}.topbar{height:62px}.brand{font-size:16px;gap:9px}.brand-mark{width:32px;height:32px}.brand-en{font-size:9px;letter-spacing:.04em;padding-left:9px}
+ .top-right{font-size:11px}.top-right>span{display:none}
+ .hero{padding-top:28px;padding-bottom:28px;gap:24px}
+ h1{font-size:39px;margin:16px 0 14px;line-height:1.25}.lead{font-size:15px;line-height:1.8}
+ .hero-actions{margin-top:20px}
+ .blueprint{box-shadow:none;border-radius:9px}
+ .sheet-head{padding:8px 12px;min-height:40px}.sheet-foot{padding:6px 8px 6px 12px}
+ #map{height:320px}
+ .room-label-inner{display:block;text-align:center;padding:4px 7px;font-size:11px;min-height:44px;line-height:1.45}
+ .room-label b,.room-label .label-seats{display:block}.room-label .label-seats{border:0;padding:0;font-size:10px}
+ .room-label::after{height:9px}
+ .compass{display:none}.sheet-code-bottom{display:none}
+ .fallback-plan{padding:12px;gap:8px}.plan-room{padding:10px}.plan-room strong{font-size:16px}.plan-room .plan-seats{font-size:12px}.plan-room .plan-decor{display:none}
+ .flow-inner{min-height:64px}.steps a{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;min-height:56px;font-size:11px;text-align:center;line-height:1.3;border-radius:4px}
+ .step-no{width:22px;height:22px;font-size:10px}.steps li+li::before{font-size:10px;left:0}
+ .card,.reply-main,.reply-side{scroll-margin-top:80px}
+ main{padding-top:40px}.intro-row{display:block;margin-bottom:20px}.intro-row h2{font-size:28px}.intro-row>p{margin-top:10px}
+ .workspace{grid-template-columns:1fr;gap:16px}.card,.reply-main,.reply-side{padding:20px}
+ h2{font-size:26px}.reply-card{margin-top:16px}
+ .room-choice{padding:12px;min-height:116px}.room-name{font-size:15px}.room-bottom{align-items:start;flex-direction:column;gap:5px}.room-meta{text-align:left}
+ .num-grid{grid-template-columns:1fr 1fr;gap:12px}.capacity-fields .field:last-child{grid-column:1/-1}
+ input[type=number],textarea{font-size:16px}
+ .chat-body{padding:12px}.composer{margin-left:0}.composer-tools{padding-left:12px}
+ .impact{padding:24px 20px;margin-top:16px}.impact-head{display:block;margin-bottom:24px}.impact .card-desc{margin-top:12px}
+ .impact .field{grid-template-columns:1fr 100px;gap:10px}
+ .big-metrics{gap:12px}.big{font-size:48px}.big .unit{font-size:14px;margin-left:4px}
+ .assumption{margin-top:-12px}.impact-foot{flex-direction:column;gap:4px}
+ .footer-inner{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:360px){
+ .room-top{flex-wrap:wrap}.hero-actions .btn{width:100%}.big{font-size:40px}
+ .export-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.hero-copy{container-type:inline-size;min-width:0}
+h1{font-size:clamp(30px,13.5cqi,64px)}
+@media(max-width:360px){
+ .brand-en{display:none}.brand{white-space:nowrap;gap:7px}
+ .sheet-head span{white-space:nowrap}
+ .sheet-head .sheet-code{display:none}
+ .top-right a{white-space:nowrap}
+}
+
+/* ===== v3：參考 collaplay.com 的暖色紙感、橘色品牌色、膠囊按鈕與圓角卡片 ===== */
+:root{--paper:#faf7f2;--paper2:#f2ece3;--card:#ffffff;--ink:#26201b;--ink2:#4a3f36;--muted:#6f6259;--brand:#eaa45d;--brand-soft:#f9e6d2;--brand-deep:#c07324;--teal:#c07324;--teal-dark:#9a5a1b;--mint:#f9e6d2;--amber:#c07324;--amber-light:#f9e6d2;--line:#eadfd2;--display:Optima,"Optima nova","Gill Sans","Gill Sans MT",Candara,"Noto Sans TC","PingFang TC",sans-serif;--hand:"Caveat","Segoe Script",cursive;--serif:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif}
+body{background-color:var(--paper);background-image:radial-gradient(#c0732414 1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);line-height:1.75}
+:focus-visible{outline-color:var(--brand-deep)}
+h2{font-family:var(--sans);letter-spacing:.05em}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.04em;color:var(--brand-deep);text-transform:none;font-size:15px}
+.eyebrow::before{display:none}
+.topbar-wrap{padding:12px 16px 0;display:flex;justify-content:center}
+.topbar{height:auto;min-height:60px;width:min(1280px,100%);padding:8px 10px 8px 12px;background:#fffffff0;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 28px #26201b1a}
+.brand-mark{border-radius:50%;background:var(--brand);color:var(--ink)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-en{border:0;padding:0;margin:0;font:600 12px var(--display);letter-spacing:.06em;color:var(--brand-deep)}
+.concept-pill{display:inline-flex;align-items:center;background:var(--brand-soft);color:var(--brand-deep);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.top-right a{color:var(--ink);font-weight:600}
+h1{font-family:var(--sans);letter-spacing:.02em;font-weight:700}
+h1 em{color:var(--brand-deep)}
+.lead{color:var(--ink2)}
+.hero-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.8;max-width:460px;background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:8px 12px}
+.hero-note a,.site-footer a{color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px}
+.hero-facts strong{font-family:var(--hand);font-weight:700;color:var(--brand-deep);font-size:38px}
+.btn{border-radius:999px;background:var(--brand);border:2px solid var(--brand);color:var(--ink);font-weight:800}
+.btn:hover:not(:disabled){background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.btn.secondary{background:transparent;color:var(--brand-deep);border-color:var(--brand)}
+.btn.secondary:hover:not(:disabled){background:var(--brand-soft);border-color:var(--brand-deep);color:var(--brand-deep)}
+.blueprint{background:#fbf7f1;border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 50px -30px #26201b55,0 0 0 6px #faf7f280}
+.sheet-head{border-bottom:1px solid var(--line);flex-wrap:wrap;padding:8px 12px 8px 18px}
+.sheet-title{display:flex;align-items:baseline;gap:8px}
+.script-mini{font:600 15px var(--display);color:var(--brand-deep);letter-spacing:.03em}
+.sheet-foot{border-top:1px solid var(--line);background:#fffdf9}
+#map{height:560px;background-color:#f6efe5;background-image:radial-gradient(#c0732420 1px,transparent 1.3px);background-size:18px 18px}
+#map canvas{touch-action:none}
+.floor-switch{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.floor-switch button{min-width:44px;min-height:44px;padding:6px 12px;border:0;border-radius:999px;background:transparent;font-size:13px;font-weight:700;color:var(--ink)}
+.floor-switch button:hover{background:var(--brand-soft)}
+.floor-switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.room-label-inner{border-radius:999px;border-color:var(--line);background:#fffffff2;padding:6px 12px}
+.room-label::after{background:var(--brand-deep)}
+.room-label.selected .room-label-inner{background:var(--ink);border-color:var(--ink)}
+.room-label.selected .label-seats{color:#f3c58f;border-color:#6b5a4c}
+.room-label:hover .room-label-inner{border-color:var(--brand)}
+.floor-label{position:absolute;left:0;top:0;pointer-events:none;display:flex;align-items:center;gap:6px;background:#26201be6;color:#fff;border-radius:999px;padding:3px 10px 3px 4px;font-size:11px;line-height:1.3;white-space:nowrap;transition:opacity .3s}
+.floor-label b{font:700 16px/1 var(--hand);background:var(--brand);color:var(--ink);border-radius:999px;padding:3px 7px}
+.floor-label.active{background:var(--brand-deep)}
+.floor-label.active b{background:#fff}
+#map.is-3d .fallback-wrap{display:none}
+.fallback-wrap{height:100%;display:flex;flex-direction:column;padding:14px 18px 16px;gap:8px}
+.fallback-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.fallback-tabs button{min-width:52px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:14px}
+.fallback-tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand)}
+.fallback-floor-note{font-size:12px;color:var(--muted)}
+.fallback-plan{flex:1;height:auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-template-rows:none;grid-auto-rows:1fr;gap:10px;padding:0}
+.fallback-plan[data-count="5"]{grid-template-columns:repeat(3,1fr)}
+.fallback-plan[data-count="1"]{grid-template-columns:1fr}
+.fallback-plan[data-count="0"]{grid-template-columns:1fr}
+.plan-room{border-radius:14px;border:1px solid var(--line);border-top:5px solid var(--room-color);border-left:1px solid var(--line);background:var(--room-tint);padding:12px}
+.plan-room strong{font-family:var(--sans);font-size:18px}
+.plan-room[aria-pressed=true]{outline-color:var(--brand-deep)}
+.plan-price,.room-price{font-size:11px;font-weight:700;color:var(--brand-deep)}
+.corridor-note{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;border:2px dashed var(--brand);border-radius:16px;background:var(--brand-soft);padding:20px;color:var(--ink2)}
+.corridor-note strong{font-size:22px;color:var(--ink)}
+.corridor-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.flow{background:#faf7f2f0;border-color:var(--line)}
+.step-no{border-radius:50%}
+.steps a.done .step-no{background:var(--brand);color:var(--ink)}
+.card{border-radius:18px;border-color:var(--line)}
+.scenario-inner{border-radius:14px;border-color:var(--line)}
+.scenario-icon{border-radius:50%;background:var(--brand-soft);color:var(--brand-deep)}
+.scenario input:checked+.scenario-inner{border-color:var(--brand);background:#fdf3e8;box-shadow:0 0 0 1px var(--brand)}
+.scenario input:checked+.scenario-inner .radio-dot{border-color:var(--brand-deep)}
+.scenario input:checked+.scenario-inner .scenario-icon{background:var(--brand);color:var(--ink)}
+.scenario:hover .scenario-inner{border-color:var(--brand);background:#fffaf4}
+.bubble-in{border-radius:4px 16px 16px 16px;background:#f2ece3}
+.avatar{background:var(--brand-soft);color:var(--brand-deep)}
+.checks li::before{font:700 17px/1.3 var(--hand);color:var(--brand-deep)}
+.recommend{background:var(--brand-soft);border-color:#f1d3b3;border-radius:14px}
+.recommend-icon{color:var(--brand-deep)}
+.room-groups{display:grid;gap:14px}
+.floor-group-title{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
+.floor-group-title small{font-weight:400;color:var(--muted);font-size:12px}
+.floor-pill{display:inline-flex;align-items:center;background:var(--brand);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.room-choice{border-radius:14px;background:#fff}
+.room-choice:hover{border-color:var(--brand)}
+.room-choice[aria-pressed=true]{border-color:var(--brand-deep);background:#fdf3e8;box-shadow:0 0 0 1px var(--brand-deep)}
+.tag{border-radius:999px;background:#f2ece3;color:#6b5d52}
+.tag.best{background:var(--brand);color:var(--ink)}
+.room-seats{font-family:var(--hand);font-weight:700;font-size:30px;color:var(--brand-deep)}
+.room-price{display:block}
+.capacity-note{margin-top:10px}
+.status{border-radius:12px;background:#f3f7ee;color:#3f5a36}
+.status.warn{background:#fff1df;color:#8a4d14;border-color:#f0cfa6}
+.status.neutral{background:#f2ece3;color:var(--ink2)}
+input[type=number]{border-radius:12px;border-color:#dccbbb;background:#fff}
+input[type=number]:focus{border-color:var(--brand-deep)}
+.reply-side{background:#f9efe3}
+.chat{border-radius:16px;background:#f7f1e8;border-color:var(--line)}
+.chat-head{border-color:var(--line)}
+.composer-label span:first-child{color:var(--brand-deep)}
+.composer-box{border-radius:16px 4px 16px 16px;border-color:#f0cfa6;background:#fdf1e3}
+.composer-box:focus-within{border-color:var(--brand-deep);box-shadow:0 0 0 2px #c0732433}
+.composer-tools{border-color:#f0cfa6}
+.composer-tools span{color:#7a5a3c}
+.text-btn{color:var(--brand-deep);border-radius:999px}
+.text-btn:hover:not(:disabled){border-color:#f0cfa6}
+.approval-state{border-radius:14px}
+.approval-state h3{font-family:var(--sans)}
+.approval-symbol{background:var(--brand-soft);color:var(--brand-deep)}
+.approval-state.approved{background:#eef5e8;border-color:#b9cfaa}
+.approval-state.approved .approval-symbol{background:#5f8a4c}
+.approval-state.approved h3{color:#3f5a36}
+.approval{border-radius:14px;border-color:var(--line)}
+.approval input{border-radius:6px}
+.approval input:checked{background:var(--brand-deep);border-color:var(--brand-deep)}
+.impact{background:var(--ink);border-radius:22px;color:#f4ede4}
+.impact::before{background-image:radial-gradient(#eaa45d1f 1px,transparent 1.3px);background-size:20px 20px}
+.impact .eyebrow{color:var(--brand)}
+.impact input{border-color:#6b5a4c}
+.impact-note{border-color:#5a4a3e;color:#d9cfc4}
+.impact-results{border-color:#5a4a3e}
+.big{font-family:var(--hand);font-weight:700;letter-spacing:0;color:var(--brand)}
+.bar-track{border-radius:999px;height:14px}
+.bar-fill{background:#8a7566;border-radius:999px}
+.bar-fill.after{background:var(--brand)}
+.impact-foot{color:#d9cfc4}
+.site-footer{margin-top:36px;background:var(--ink);color:#d9cfc4;padding-block:36px 32px;font-size:13px;line-height:1.9}
+.site-footer strong{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+.site-footer a{color:var(--brand)}
+.footer-inner{display:grid;grid-template-columns:280px 1fr;gap:24px}
+@media(max-width:900px){#map{height:500px}}
+@media(max-width:760px){
+ .topbar-wrap{padding:10px 12px 0}.topbar{border-radius:22px;min-height:56px}
+ .top-right .concept-pill{display:inline-flex;font-size:11px;padding:3px 9px}
+ .top-right a{display:none}
+ #map{height:440px}
+ .sheet-head{gap:6px}
+ .floor-switch{width:100%;justify-content:space-between}
+ .floor-switch button{flex:1;padding:6px 4px}
+ .fallback-wrap{padding:10px}
+ .fallback-plan{grid-template-columns:repeat(2,1fr)}
+ .fallback-plan[data-count="5"]{grid-template-columns:repeat(2,1fr)}
+ .fallback-plan[data-count="3"]{grid-template-columns:repeat(2,1fr)}
+ .plan-room strong{font-size:15px}
+ .room-label-inner{border-radius:12px}
+ .footer-inner{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:360px){.brand-en{display:block}.concept-pill{display:none!important}}
+
+@media(max-width:760px){
+ .hero{padding-top:18px;gap:16px}
+ h1{font-size:34px;margin:10px 0 10px}
+ .hero-actions{margin-top:14px}
+ .hero-note{margin-top:12px}
+ #map{height:400px}
+}
+
+#heroTitle .nw{white-space:nowrap;display:inline-block}</style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">COWORKING OPS LAB · 獨立概念作品</div><h1>讓場地營運多一點時間，<br>少一點重複工作。</h1><p>從場租詢問、容量檢查到回覆草稿，用一個透明、人工把關的流程協助共享工作空間營運。</p><p><span class="badge">3D 空間規劃 · 純前端示範 · 模擬資料</span></p></div></header>
-<main class="wrap layout">
-<section class="card wide"><p class="section">00 / 空間配置</p><h2>選擇場地 · 即時試算</h2><p>點選 3D 區域或下方備用平面圖，也能用鍵盤操作右側場地清單。選擇會帶入容量與預留人數。</p>
-<div class="map-layout"><div><div id="map" aria-label="虛構共享空間平面圖"><div class="fallback-plan" id="fallbackPlan"></div></div><div class="map-legend" id="mapStatus" role="status">平面圖備援可直接使用；3D 載入中。</div></div><div class="room-list" id="roomList"></div></div>
-<div class="row"><button class="secondary" id="rotateLeft" type="button" disabled>↶ 左轉視角</button><button class="secondary" id="rotateRight" type="button" disabled>右轉視角 ↷</button><button class="secondary" id="resetView" type="button" disabled>重設視角</button></div><div class="status" id="roomStatus" aria-live="polite">選擇場地以套用範例容量。</div>
-</section>
-<section class="card"><p class="section">01 / 收到詢問</p><h2>選擇一個示範情境</h2>
-<label for="scenario">詢問類型</label><select id="scenario"><option value="workshop">12 人工作坊</option><option value="meeting">4 人會議</option><option value="event">24 人社群活動</option></select>
-<div id="inquiry" class="inquiry"></div>
-<h3>查核待辦</h3><ol id="checklist" class="checks"></ol><p class="hint">所有情境與容量均為虛構；不代表任何真實場館、價格或營運政策。</p>
-</section>
-<section class="card"><p class="section">02 / 容量檢查</p><h2>這個時段還有位置嗎？</h2>
-<div class="num-grid"><div><label for="capacity">場地容量（人）</label><input type="number" id="capacity" min="1" max="500" value="20"></div><div><label for="reserved">已預留（人）</label><input type="number" id="reserved" min="0" max="500" value="6"></div></div>
-<label for="guests">新詢問人數</label><input type="number" id="guests" min="1" max="500" value="12">
-<div class="status" id="capacityStatus" role="status" aria-live="polite"></div>
-<p class="hint">僅試算容量，不串接真實行事曆，也不會建立訂位。實際日期、設備、費用仍需確認。</p>
-</section>
-<section class="card wide"><p class="section">03 / 草稿與人工把關</p><h2>讓回覆更快，但不自動承諾</h2>
-<label for="reply">可編輯回覆草稿（規則式示範，非真實 AI 推論）</label><textarea id="reply"></textarea>
-<div class="row"><button class="secondary" id="generate">重新產生草稿</button></div>
-<label class="approval"><input id="approved" type="checkbox">我已核對日期、容量、設備與報價（本機示範的人工確認）。</label>
-<div class="row"><button id="download" disabled>匯出草稿 .txt</button><button class="secondary" id="copy" disabled>複製草稿</button></div><div id="notice" class="hint" aria-live="polite"></div>
-</section>
-<section class="card wide"><p class="section">04 / 可衡量的成效</p><h2>假設每週可省多少時間？</h2>
-<div class="num-grid"><div><label for="volume">每週類似詢問（件）</label><input id="volume" type="number" min="0" max="10000" value="25"></div><div><label for="manual">原處理時間（分鐘／件）</label><input id="manual" type="number" min="0" max="480" value="8"></div><div><label for="assisted">輔助後時間（分鐘／件）</label><input id="assisted" type="number" min="0" max="480" value="3"></div></div>
-<div class="grid" style="margin-top:18px" aria-live="polite"><div class="metric"><span>每週原工時</span><strong id="before">—</strong></div><div class="metric"><span>每週輔助後工時</span><strong id="after">—</strong></div><div class="metric"><span>每週差異（節省為正）</span><strong id="saved">—</strong></div></div>
-<p class="hint" id="estimateNote">假設試算，非實測或成效承諾。在正式試行前可先紀錄 10–20 件的實際耗時，再比較人工修正與例外處理時間。</p></section>
-</main>
-<footer class="wrap">獨立作品原型 · Dar / Coworking Ops Lab · 資料僅存在目前網頁，不發送、不存檔；3D 函式庫由固定版本 CDN 載入，無 API 服務。不支援 WebGL 時仍可使用平面圖。匯出由使用者自行操作。此頁非任何共享空間的官方服務。</footer>
-<script>
-'use strict';
-const scenarios={workshop:{guests:12,type:'工作坊',message:'您好！我們想辦 12 人的週末工作坊，希望有投影與桌椅，可以詢問場租嗎？',checks:['確認日期、開始與結束時間','確認投影設備、桌椅配置及進場時間','確認費用、付款與取消規則']},meeting:{guests:4,type:'會議',message:'您好，我們想找 4 人開會的空間，預計使用兩小時，是否有網路和插座？',checks:['確認會議時段與私密性','確認 Wi-Fi、插座與設備','確認費用及預約方式']},event:{guests:24,type:'社群活動',message:'您好！我們想辦一場約 24 人的社群交流活動，可能需要麥克風及活動前佈置。',checks:['確認活動性質、日期及參與人數','確認音響設備、佈置與場地規範','確認費用、超時安排與取消規則']}};
-const el=id=>document.getElementById(id);
-const rooms=[{id:'studio',name:'工作坊教室',capacity:20,reserved:6,x:-3,z:-2,w:5,d:3.5,color:'#519f8a'},{id:'meeting',name:'小型會議室',capacity:6,reserved:2,x:3,z:-2,w:4.5,d:3.5,color:'#7ea4d1'},{id:'lounge',name:'開放交流區',capacity:14,reserved:4,x:-3,z:2.3,w:5,d:3.5,color:'#deb475'},{id:'event',name:'多功能活動區',capacity:32,reserved:8,x:3,z:2.3,w:4.5,d:3.5,color:'#bc8ed3'}];
-let selectedRoom=null;
-function selectRoom(id){const r=rooms.find(x=>x.id===id);if(!r)return;selectedRoom=id;el('capacity').value=r.capacity;el('reserved').value=r.reserved;el('roomStatus').textContent=r.name+'｜模擬容量 '+r.capacity+' 人，已預留 '+r.reserved+' 人。';document.querySelectorAll('[data-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===id)));drawCapacity();generate();window.renderRoomSelection?.(id)}
-function makeRooms(){for(const r of rooms){for(const container of ['roomList','fallbackPlan']){const b=document.createElement('button');b.className='room-choice';b.type='button';b.dataset.room=r.id;b.setAttribute('aria-pressed','false');b.textContent=r.name+' · '+(r.capacity-r.reserved)+' 位可用';b.addEventListener('click',()=>selectRoom(r.id));el(container).appendChild(b)}}}
 
-function number(id){const e=el(id),v=Number(e.value);return e.value!==''&&e.validity.valid&&Number.isInteger(v)?v:null}
-function capacity(){const c=number('capacity'),r=number('reserved'),g=number('guests');if([c,r,g].includes(null)||r>c)return null;return {remaining:c-r,guests:g,ok:c-r>=g}}
-function invalidate(){el('approved').checked=false;updateApproval();el('notice').textContent=''}
-function updateApproval(){const valid=!!capacity()&&el('reply').value.trim()!=='';el('download').disabled=!(valid&&el('approved').checked);el('copy').disabled=el('download').disabled}
-function drawCapacity(){const a=capacity(),n=el('capacityStatus');n.classList.toggle('warn',!a||!a.ok);n.textContent=!a?'請修正數字：已預留人數不得超過容量。':a.ok?'容量暫足：剩餘 '+a.remaining+' 位，符合 '+a.guests+' 人需求。':'容量不足：剩餘 '+a.remaining+' 位，尚缺 '+(a.guests-a.remaining)+' 位。';}
-function generate(){const s=scenarios[el('scenario').value],a=capacity();const line=!a?'人數及容量資訊需再確認。':a.ok?'依目前模擬容量試算，'+a.guests+' 人的需求暫時可容納；仍須確認實際空間與時段。':'依目前模擬容量，暫不符合 '+a.guests+' 人需求，建議確認其他時段或場地。';el('reply').value='您好，謝謝您詢問'+s.type+'場地！\n\n'+line+'\n\n為了提供合適的方案，想再請您提供預計日期、詳細使用時間及設備需求。確認後我們會回覆可用時段、場租費用與相關規則。\n\n謝謝，期待有機會協助您的活動！';invalidate()}
-function scenario(){const s=scenarios[el('scenario').value];el('guests').value=s.guests;el('inquiry').textContent=s.message;el('checklist').replaceChildren(...s.checks.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));drawCapacity();generate()}
-function estimate(){const v=number('volume'),m=number('manual'),a=number('assisted');if([v,m,a].includes(null)){for(const id of ['before','after','saved'])el(id).textContent='—';return}const f=x=>(x/60).toFixed(1)+' 小時';el('before').textContent=f(v*m);el('after').textContent=f(v*a);el('saved').textContent=f(v*(m-a))}
-el('scenario').addEventListener('change',scenario);for(const id of ['capacity','reserved','guests'])el(id).addEventListener('input',()=>{drawCapacity();generate()});el('generate').addEventListener('click',generate);el('reply').addEventListener('input',invalidate);el('approved').addEventListener('change',updateApproval);for(const id of ['volume','manual','assisted'])el(id).addEventListener('input',estimate);
-el('download').addEventListener('click',()=>{if(el('download').disabled)return;const u=URL.createObjectURL(new Blob([el('reply').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='coworking-reply-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);el('notice').textContent='已準備下載；沒有寄出訊息。'});
-el('copy').addEventListener('click',async()=>{if(el('copy').disabled)return;try{await navigator.clipboard.writeText(el('reply').value);el('notice').textContent='已複製；沒有寄出訊息。'}catch{el('notice').textContent='此瀏覽器限制剪貼簿，請手動選取草稿或下載。'}});
-scenario();estimate();makeRooms();selectRoom('studio');
+<a class="skip" href="#inquiry-section">跳至示範流程</a>
+<header class="topbar-wrap"><div class="topbar wrap">
+ <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18V9l8-5 8 5v9"/><path d="M4 13.5h16M4 9h16"/></svg></span><span class="brand-text">共工小幫手<span class="brand-en">Coworking Ops Lab</span></span></a>
+ <div class="top-right"><span class="concept-pill">概念提案 · 非官方服務</span><a href="#impact">估算成效 ↗</a></div>
+</div></header>
+
+<section class="hero wrap" id="top" aria-labelledby="heroTitle">
+ <div class="hero-copy">
+  <p class="eyebrow">Concept Pitch · 2F–5F</p>
+  <h1 id="heroTitle"><span class="nw">為 CollaPlay</span> <span class="nw">構想的</span><br><em>營運小幫手</em></h1>
+  <p class="lead">一棟樓、一座溜滑梯。從一則場地租借詢問開始，在 2F 到 5F 之間找到合適的空間，擬好回覆；每一步都清楚，最後的決定留給人。</p>
+  <div class="hero-actions"><a class="btn" href="#inquiry-section">開始體驗流程 <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#capacity-section">查看各樓層空間</a></div>
+  <p class="hero-note">概念提案，非 CollaPlay 官方服務。容量與情境為示意，不連線任何系統、不寄送任何訊息。空間資訊參考 <a href="https://collaplay.com/" target="_blank" rel="noopener">collaplay.com 公開頁面</a>。</p>
+  <div class="hero-facts"><div><strong>04<small>層</small></strong><span>2F 入園走廊到 5F 展演廳</span></div><div><strong>09<small>個</small></strong><span>空間 · 示意容量（假設）</span></div><div><strong>05<small>步</small></strong><span>從詢問到成效估算</span></div></div>
+ </div>
+ <figure class="blueprint" aria-label="互動多樓層空間模型">
+  <div class="sheet-head"><span class="sheet-title"><span class="script-mini">Floors</span> 2F–5F 樓層模型</span>
+   <div class="floor-switch" id="floorSwitch" role="group" aria-label="選擇樓層">
+    <button type="button" data-floor="all" aria-pressed="true">全部</button>
+    <button type="button" data-floor="2F" aria-pressed="false">2F</button>
+    <button type="button" data-floor="3F" aria-pressed="false">3F</button>
+    <button type="button" data-floor="4F" aria-pressed="false">4F</button>
+    <button type="button" data-floor="5F" aria-pressed="false">5F</button>
+   </div>
+  </div>
+  <div id="map" tabindex="0" role="group" aria-label="多樓層空間模型；3D 載入後可用方向鍵旋轉視角" aria-describedby="mapStatus">
+   <div class="fallback-wrap" id="fallbackWrap">
+    <div class="fallback-tabs" id="fallbackTabs" role="group" aria-label="平面圖樓層"></div>
+    <p class="fallback-floor-note" id="fallbackFloorNote"></p>
+    <div class="fallback-plan" id="fallbackPlan" aria-label="平面圖"></div>
+   </div>
+   <div class="compass" aria-hidden="true">N<svg id="compass" width="24" height="30" viewBox="0 0 24 30"><path d="M12 2l6 23-6-5-6 5z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 2v18l6 5z" fill="currentColor"/></svg></div>
+  </div>
+  <figcaption class="sheet-foot"><span class="map-hint" id="mapStatus" role="status">平面圖備援可直接使用；3D 載入中。</span><button class="btn secondary" type="button" id="resetView" disabled><span aria-hidden="true">↺</span> 重設視角</button></figcaption>
+ </figure>
+</section>
+
+<nav class="flow" aria-label="示範流程">
+ <div class="flow-inner wrap">
+  <div class="flow-title">操作流程<span id="flowCount">0 / 5 完成</span></div>
+  <ol class="steps" id="steps">
+   <li><a href="#inquiry-section"><span class="step-no">1</span><span>詢問</span><span class="sr step-state"></span></a></li>
+   <li><a href="#capacity-section"><span class="step-no">2</span><span>查容量</span><span class="sr step-state"></span></a></li>
+   <li><a href="#reply-section"><span class="step-no">3</span><span>擬回覆</span><span class="sr step-state"></span></a></li>
+   <li><a href="#approval"><span class="step-no">4</span><span>人工核准</span><span class="sr step-state"></span></a></li>
+   <li><a href="#impact"><span class="step-no">5</span><span>算成效</span><span class="sr step-state"></span></a></li>
+  </ol>
+ </div>
+</nav>
+
+<main class="wrap" id="main">
+ <div class="intro-row"><div><p class="eyebrow">From Inquiry to Approval</p><h2>一則詢問，走完五個步驟。</h2></div><p>選一個情境，看看系統如何跨樓層依示意容量推薦空間。所有內容都只在目前網頁中運作。</p></div>
+ <div class="workspace">
+  <section class="card" id="inquiry-section" tabindex="-1" aria-labelledby="inquiryTitle">
+   <p class="eyebrow">01 / 收到詢問</p><h2 id="inquiryTitle">今天收到什麼詢問？</h2>
+   <p class="card-desc">點選情境，自動帶入人數，並推薦可容納的最小空間。</p>
+   <fieldset><legend class="sr">詢問類型</legend><div class="scenarios">
+    <label class="scenario"><input type="radio" name="scenario" value="reading"><span class="scenario-inner"><span class="scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 016.5 3H11v16H6.5A2.5 2.5 0 004 21.5zM20 5.5A2.5 2.5 0 0017.5 3H13v16h4.5a2.5 2.5 0 012.5 2.5z"/></svg></span><span><strong>6 人讀書會</strong><small>週末下午 · 想要安靜、可圍坐的空間</small></span><span class="radio-dot" aria-hidden="true"></span></span></label>
+    <label class="scenario"><input type="radio" name="scenario" value="podcast"><span class="scenario-inner"><span class="scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg></span><span><strong>2 人 Podcast 錄製</strong><small>兩位來賓 · 想先錄一小時</small></span><span class="radio-dot" aria-hidden="true"></span></span></label>
+    <label class="scenario"><input type="radio" name="scenario" value="workshop"><span class="scenario-inner"><span class="scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M7 8h6M7 12h10"/></svg></span><span><strong>12 人工作坊</strong><small>半日課程 · 需要投影與桌椅</small></span><span class="radio-dot" aria-hidden="true"></span></span></label>
+    <label class="scenario"><input type="radio" name="scenario" value="talk"><span class="scenario-inner"><span class="scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l10 5V5L8 10H4zM8 14l2 6h3M21 9v6"/></svg></span><span><strong>65 人講座</strong><small>晚間講座 · 需要舞台與麥克風</small></span><span class="radio-dot" aria-hidden="true"></span></span></label>
+   </div></fieldset>
+   <div class="inquiry"><div class="sender"><span class="avatar" aria-hidden="true">詢</span><span>收到的詢問 · 示意內容</span></div><p id="inquiry" class="bubble-in">選擇上方情境，查看示範詢問。</p></div>
+   <div class="checks-wrap"><h3>查核待辦</h3><ol id="checklist" class="checks"></ol></div>
+   <p class="hint">情境為示意，容量為假設數字；不代表真實場館的價格或營運政策。</p>
+  </section>
+
+  <section class="card" id="capacity-section" tabindex="-1" aria-labelledby="capacityTitle">
+   <p class="eyebrow">02 / 容量檢查</p><h2 id="capacityTitle">剛好合適的空間。</h2>
+   <p class="card-desc">跨樓層比較剩餘座位，推薦可容納人數的最小空間，並把模型切到該樓層。也可以手動改選。</p>
+   <div class="recommend"><span class="recommend-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div id="recommendation" aria-live="polite"><strong>等待選擇情境</strong><p>也可以先從下方選擇空間。</p></div></div>
+   <div class="room-groups" id="roomList" role="group" aria-label="各樓層場地清單"></div>
+   <p class="hint capacity-note">各空間容量皆為「示意容量（假設）」，公開頁面未列出每間容量。</p>
+   <div class="status neutral" id="capacityStatus" role="status" aria-live="polite">請先選擇詢問情境或場地。</div>
+   <button class="btn secondary" type="button" id="useRecommended" hidden>改用推薦場地</button>
+   <details class="adjust"><summary>調整人數與容量</summary><div class="num-grid capacity-fields">
+    <div class="field"><label for="guests">新詢問人數</label><input type="number" id="guests" min="1" max="500" step="1" value="12"></div>
+    <div class="field"><label for="capacity">場地容量（人）</label><input type="number" id="capacity" min="1" max="500" step="1" value="20"></div>
+    <div class="field"><label for="reserved">已預留（人）</label><input type="number" id="reserved" min="0" max="500" step="1" value="6"></div>
+   </div><p class="hint">修改新詢問人數會更新推薦，不會自動更換目前場地。重新選擇場地會還原該場地的示意容量。</p></details>
+   <p class="hint" id="roomStatus" aria-live="polite">選擇場地以套用示意容量。</p>
+   <p class="hint" style="margin-top:4px">僅試算容量，不串接真實行事曆，也不會建立訂位。實際日期、設備、費用仍需確認。</p>
+  </section>
+ </div>
+
+ <section class="card reply-card" id="reply-section" tabindex="-1" aria-labelledby="replyTitle">
+  <div class="reply-main" id="chatMain">
+   <p class="eyebrow">03 / 擬回覆</p><h2 id="replyTitle">把回覆寫成你的語氣。</h2>
+   <p class="card-desc">草稿依固定規則產生，並非真實 AI 推論。匯出前可直接修改。</p>
+   <div class="chat">
+    <div class="chat-head"><span>場地租借詢問對話</span><span>僅供本機示範</span></div>
+    <div class="chat-body">
+     <div class="sender"><span class="avatar" aria-hidden="true">詢</span><span>詢問者</span></div>
+     <p class="bubble-in" id="chatInquiry">尚未選擇詢問情境。</p>
+     <div class="composer">
+      <label class="composer-label" for="reply"><span>共工小幫手 · 回覆草稿</span><span id="draftState">待擬稿</span></label>
+      <div class="composer-box">
+       <textarea id="reply" placeholder="選擇詢問情境或場地後，這裡會產生可編輯的回覆草稿。" aria-describedby="draftHint"></textarea>
+       <div class="composer-tools"><span id="draftHint">直接點選文字即可編輯</span><button type="button" class="text-btn" id="generate">↻ 重新產生草稿</button></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="reply-side" id="approval" tabindex="-1" role="region" aria-labelledby="approvalTitle">
+   <p class="eyebrow">04 / 人工核准</p><h2 id="approvalTitle">最後，由你確認。</h2>
+   <p class="card-desc">核准後才能匯出或複製。修改情境、場地或草稿，都需要重新核准。</p>
+   <div id="overrideWarning" class="status warn" hidden></div>
+   <div class="approval-state" id="approvalState" role="status" aria-live="polite">
+    <div class="approval-symbol" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></svg></div>
+    <h3 id="approvalBadge">等待核准</h3><p id="approvalDesc">請先產生草稿並核對內容。</p>
+   </div>
+   <label class="approval"><input id="approved" type="checkbox"><span>我已核對日期、容量、設備與報價（本機示範的人工確認）。</span></label>
+   <div class="export-actions"><button class="btn" type="button" id="download" disabled>匯出草稿 .txt</button><button class="btn secondary" type="button" id="copy" disabled>複製草稿</button></div>
+   <div id="notice" aria-live="polite"></div>
+   <p class="side-note">此頁不會寄送訊息，也不會建立預約。下載的檔案由你自行保管與使用。</p>
+  </div>
+ </section>
+
+ <section class="impact" id="impact" tabindex="-1" aria-labelledby="impactTitle">
+  <div class="impact-head"><div><p class="eyebrow">05 / 算成效</p><h2 id="impactTitle">省下的時間，留給更重要的事。</h2></div><p class="card-desc">調整左側假設，估算每週可減少的重複工時。</p></div>
+  <div class="impact-grid">
+   <div class="impact-inputs">
+    <div class="field"><label for="volume">每週類似詢問（件）</label><input id="volume" type="number" min="0" max="10000" step="1" value="25"></div>
+    <div class="field"><label for="manual">原處理時間（分鐘／件）</label><input id="manual" type="number" min="0" max="480" step="1" value="8"></div>
+    <div class="field"><label for="assisted">輔助後時間（分鐘／件）</label><input id="assisted" type="number" min="0" max="480" step="1" value="3"></div>
+    <p class="impact-error" id="impactError" role="status"></p>
+    <p class="impact-note" id="estimateNote">此為假設試算，非實測結果，也不是成效承諾。正式試行前，可先記錄 10–20 件的實際耗時，再比較人工修正與例外處理時間。</p>
+   </div>
+   <div class="impact-results">
+    <div class="big-metrics">
+     <div><p class="metric-label" id="savedLabel">每週節省時間</p><div class="big"><span id="saved">—</span><span class="unit">小時</span></div></div>
+     <div><p class="monthly" id="monthlyLabel">約等於每月工作天</p><div class="big secondary-big"><span id="monthly">—</span><span class="unit">天</span></div></div>
+    </div>
+    <p class="assumption" id="assumption">換算假設：每月 4.33 週、每個工作天 8 小時。</p>
+    <div class="bars" role="group" aria-label="每週工時前後比較">
+     <div><div class="bar-label"><span>使用前 · 每週原工時</span><strong id="before">—</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" id="beforeBar"></div></div></div>
+     <div><div class="bar-label"><span>使用後 · 每週輔助後工時</span><strong id="after">—</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-fill after" id="afterBar"></div></div></div>
+    </div>
+    <div class="impact-foot"><span id="comparison">調整數值以開始試算。</span><span>模擬估算，非實測</span></div>
+    <div class="sr" id="estimateLive" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>共工小幫手</strong>為 CollaPlay 構想的營運小幫手（概念提案）<br>Coworking Ops Lab</div><p>非 CollaPlay 官方服務；未使用其標誌或照片。容量與情境為示意，容量皆為「示意容量（假設）」。資料僅存在目前網頁，不連線任何系統、不發送、不存檔；3D 函式庫由固定版本 CDN 載入，無 API 服務。不支援 WebGL 時仍可使用分樓層平面圖。匯出由使用者自行操作。所有估算均非實測結果。<br>空間資訊參考 <a href="https://collaplay.com/" target="_blank" rel="noopener">collaplay.com 公開頁面</a>。</p></div></footer>
+
+<script>
+
+'use strict';
+const el=id=>document.getElementById(id);
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const scenarios={
+ reading:{guests:6,type:'讀書會',message:'您好！我們想在週末下午辦一場 6 人讀書會，希望有安靜、可以圍坐的空間，想詢問場地租借。',checks:['確認日期、開始與結束時間','確認桌椅配置與安靜程度','確認費用、付款與取消規則']},
+ podcast:{guests:2,type:'Podcast 錄製',message:'您好，我們兩個人想錄一集 Podcast，預計使用一小時，錄音室可以租借嗎？費用怎麼算？',checks:['確認錄音時段與起租時長','確認錄音設備與可否自備器材','確認費用（公開標示 NT$300／30 分鐘，1 小時起租）']},
+ workshop:{guests:12,type:'工作坊',message:'您好！我們想辦 12 人的半日工作坊，希望有投影與桌椅，可以詢問場地租借嗎？',checks:['確認日期、開始與結束時間','確認投影設備、桌椅配置及進場時間','確認費用、付款與取消規則']},
+ talk:{guests:65,type:'講座',message:'您好！我們想辦一場約 65 人的晚間講座，需要舞台與麥克風，也需要活動前佈置的時間。',checks:['確認活動日期、人數及佈置時間','確認舞台、音響與麥克風設備','確認費用、超時安排與取消規則']}
+};
+const floors=[
+ {id:'2F',name:'入園走廊',desc:'進入這棟樓的第一段路'},
+ {id:'3F',name:'共享空間',desc:'共享空間激盪靈感 · 10:00–22:00'},
+ {id:'4F',name:'活動與創作',desc:'活動與創作 · Tik & Sip 16:00–24:00'},
+ {id:'5F',name:'展演',desc:'盛大展出'}
+];
+// 容量皆為示意（假設）；公開頁面未列出每間容量。price 只填公開頁面有寫的價格。
+const rooms=[
+ {id:'booth',floor:'3F',code:'3A',name:'電話亭',capacity:1,reserved:0,price:null,x:-4.1,z:-2.3,w:1.7,d:1.9,color:'#d98f5a',tint:'#f6e3d1'},
+ {id:'cafe',floor:'3F',code:'3B',name:'社群咖啡廳',capacity:24,reserved:14,price:null,x:-2.2,z:1.5,w:5.4,d:3.8,color:'#eaa45d',tint:'#f9e6d2'},
+ {id:'focus',floor:'3F',code:'3C',name:'專注工作區',capacity:20,reserved:10,price:null,x:2.7,z:-0.2,w:4.2,d:6.4,color:'#c9a27a',tint:'#efe3d3'},
+ {id:'podcast',floor:'4F',code:'4A',name:'Podcast 錄音室',capacity:4,reserved:1,price:'NT$300／30 分鐘，1 小時起租',x:-4.0,z:-2.1,w:2.3,d:2.7,color:'#b9694a',tint:'#f1dccf'},
+ {id:'media',floor:'4F',code:'4B',name:'影音包廂',capacity:8,reserved:2,price:'NT$300／30 分鐘，1 小時起租',x:-4.0,z:1.7,w:2.3,d:3.0,color:'#8f6a55',tint:'#e9ddd3'},
+ {id:'workshop',floor:'4F',code:'4C',name:'多功能教室',capacity:30,reserved:6,price:null,x:-0.3,z:-1.9,w:4.4,d:3.1,color:'#d9a05b',tint:'#f5e5cc'},
+ {id:'lounge',floor:'4F',code:'4D',name:'交誼廳',capacity:16,reserved:5,price:null,x:-0.6,z:1.8,w:3.8,d:2.9,color:'#e3b27a',tint:'#f8ead8'},
+ {id:'bar',floor:'4F',code:'4E',name:'Tik & Sip 自然酒吧',capacity:20,reserved:9,price:null,x:3.5,z:0.0,w:3.0,d:6.6,color:'#9c4f3c',tint:'#efd9d0'},
+ {id:'hall',floor:'5F',code:'5A',name:'展演廳',capacity:80,reserved:5,price:null,x:0.2,z:0.0,w:8.8,d:6.6,color:'#c07324',tint:'#f6e0c6'}
+];
+let selectedRoom=null,scenarioKey=null,estimateViewed=false,estimateValid=false;
+let floorFocus='all',planFloor='3F';
+let view=null;
+const floorOf=id=>rooms.find(r=>r.id===id)?.floor;
+function number(id){const e=el(id),v=Number(e.value);return e.value.trim()!==''&&e.validity.valid&&Number.isInteger(v)?v:null}
+function capacity(){const c=number('capacity'),r=number('reserved'),g=number('guests');if([c,r,g].includes(null)||r>c)return null;return{remaining:c-r,guests:g,ok:c-r>=g}}
+function roomInfo(r){
+ const custom=r.id===selectedRoom;
+ const c=custom?number('capacity'):r.capacity,v=custom?number('reserved'):r.reserved;
+ const valid=c!==null&&v!==null&&v<=c;
+ const remaining=valid?c-v:0,g=number('guests');
+ const active=!!scenarioKey||selectedRoom!==null;
+ const fits=valid&&g!==null&&remaining>=g;
+ return{capacity:c,reserved:v,valid,remaining,fits:active?fits:true};
+}
+function recommended(){
+ if(!scenarioKey&&!selectedRoom)return null;
+ const g=number('guests');if(g===null)return null;
+ return rooms.filter(r=>{const i=roomInfo(r);return i.valid&&i.remaining>=g})
+  .sort((a,b)=>roomInfo(a).remaining-roomInfo(b).remaining||roomInfo(a).capacity-roomInfo(b).capacity)[0]||null;
+}
+function statusFor(r,rec=recommended()){
+ const i=roomInfo(r);
+ if(!scenarioKey&&!selectedRoom)return{i,tag:'可選擇',kind:''};
+ if(!i.valid)return{i,tag:'請修正數字',kind:'insufficient'};
+ if(number('guests')===null)return{i,tag:'待確認人數',kind:''};
+ if(!i.fits)return{i,tag:'不足',kind:'insufficient'};
+ if(rec&&rec.id===r.id)return{i,tag:'推薦',kind:'best'};
+ if(!scenarioKey)return{i,tag:'可容納',kind:''};
+ return{i,tag:'不建議',kind:''};
+}
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function setText(id,text){const e=el(id);if(e.textContent!==text)e.textContent=text}
+function priceText(r){return r.price?r.price:'費用需確認'}
+
+function setFloorFocus(f,source){
+ if(!['all',...floors.map(x=>x.id)].includes(f))return;
+ floorFocus=f;
+ if(f!=='all')planFloor=f;
+ for(const b of document.querySelectorAll('#floorSwitch [data-floor]'))b.setAttribute('aria-pressed',String(b.dataset.floor===f));
+ renderPlan();
+ view?.setFloor?.(f,source);
+}
+function roomButton(r,kind){
+ const b=node('button',kind);b.type='button';b.dataset.room=r.id;b.setAttribute('aria-pressed','false');
+ b.style.setProperty('--room-color',r.color);b.style.setProperty('--room-tint',r.tint);
+ if(kind==='room-choice'){
+  b.innerHTML='<span class="room-top"><span class="room-code"><i class="swatch" aria-hidden="true"></i>'+r.floor+' · '+r.code+'</span><span class="tag"></span></span><span class="room-name">'+r.name+'</span><span class="room-bottom"><span class="room-seats"></span><span class="room-meta"></span></span>'+(r.price?'<span class="room-price">'+r.price+'</span>':'');
+ }else{
+  b.innerHTML='<span class="plan-code">'+r.floor+' · '+r.code+'</span><strong>'+r.name+'</strong><span class="plan-seats"><span></span><span class="tag"></span></span>'+(r.price?'<span class="plan-price">'+r.price+'</span>':'');
+ }
+ b.addEventListener('click',()=>selectRoom(r.id,true));
+ return b;
+}
+function makeRooms(){
+ const list=el('roomList');
+ for(const f of floors){
+  const rs=rooms.filter(r=>r.floor===f.id);
+  const g=node('div','floor-group');g.dataset.floorGroup=f.id;
+  const h=node('h3','floor-group-title');
+  h.append(node('span','floor-pill',f.id),node('span','',f.name));
+  if(!rs.length)h.append(node('small','','入口樓層，不列入場地租借試算'));
+  g.append(h);
+  if(rs.length){const grid=node('div','room-list');for(const r of rs)grid.append(roomButton(r,'room-choice'));g.append(grid)}
+  list.append(g);
+ }
+ const tabs=el('fallbackTabs');
+ for(const f of floors){
+  const b=node('button','',f.id);b.type='button';b.dataset.planFloor=f.id;b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label',f.id+' '+f.name);
+  b.addEventListener('click',()=>setFloorFocus(f.id,'plan'));
+  tabs.append(b);
+ }
+}
+function renderPlan(){
+ const tabs=el('fallbackTabs');
+ for(const b of tabs.querySelectorAll('[data-plan-floor]'))b.setAttribute('aria-pressed',String(b.dataset.planFloor===planFloor));
+ const f=floors.find(x=>x.id===planFloor);
+ setText('fallbackFloorNote',f.id+' '+f.name+'｜'+f.desc);
+ const plan=el('fallbackPlan');
+ const want=rooms.filter(r=>r.floor===planFloor).map(r=>r.id).join(',');
+ if(plan.dataset.rooms===want)return;
+ plan.dataset.rooms=want;
+ plan.replaceChildren();
+ const rs=rooms.filter(r=>r.floor===planFloor);
+ plan.dataset.count=String(rs.length);
+ if(!rs.length){
+  const c=node('div','corridor-note');
+  c.append(node('strong','','2F 入園走廊'),node('span','','入口樓層，往上是 3F 共享空間、4F 活動與創作、5F 展演廳。這裡不列入場地租借試算。'));
+  const row=node('div','corridor-links');
+  for(const id of ['3F','4F','5F']){const b=node('button','btn secondary','看 '+id);b.type='button';b.addEventListener('click',()=>setFloorFocus(id,'plan'));row.append(b)}
+  c.append(row);plan.append(c);
+ }else for(const r of rs)plan.append(roomButton(r,'plan-room'));
+ paintRooms();
+}
+function paintRooms(){
+ const rec=recommended();
+ for(const b of document.querySelectorAll('[data-room]')){
+  if(!b.classList.contains('room-choice')&&!b.classList.contains('plan-room'))continue;
+  const r=rooms.find(x=>x.id===b.dataset.room),st=statusFor(r,rec);
+  b.setAttribute('aria-pressed',String(r.id===selectedRoom));
+  b.classList.toggle('insufficient',st.kind==='insufficient');
+  b.querySelector('.tag').className='tag '+st.kind;
+  b.querySelector('.tag').textContent=st.tag;
+  if(b.classList.contains('room-choice')){
+   const seats=b.querySelector('.room-seats');seats.replaceChildren();
+   if(st.i.valid){seats.append(node('small','', '剩'),document.createTextNode(String(st.i.remaining)),node('small','','位'))}else seats.textContent='—';
+   b.querySelector('.room-meta').textContent=st.i.valid?'示意容量（假設）'+st.i.capacity+' / 已預留 '+st.i.reserved:'容量資訊無效';
+  }else b.querySelector('.plan-seats>span').textContent=st.i.valid?'剩 '+st.i.remaining+' 位':'請修正數字';
+ }
+}
+function selectRoom(id,focus){
+ const r=rooms.find(x=>x.id===id);if(!r)return;
+ selectedRoom=id;el('capacity').value=r.capacity;el('reserved').value=r.reserved;
+ setText('roomStatus',r.floor+' '+r.name+'｜示意容量（假設）'+r.capacity+' 人，已預留 '+r.reserved+' 人｜'+priceText(r)+'。');
+ if(focus)setFloorFocus(r.floor,'room');
+ if(scenarioKey)generate();else{invalidate();render()}
+}
+function chooseScenario(key){
+ scenarioKey=key;const s=scenarios[key];
+ el('guests').value=s.guests;
+ setText('inquiry',s.message);setText('chatInquiry',s.message);
+ el('checklist').replaceChildren(...s.checks.map(x=>node('li','',x)));
+ // Recommendations for a new inquiry use each room's original illustrative capacity.
+ const rec=rooms.filter(r=>r.capacity-r.reserved>=s.guests).sort((a,b)=>(a.capacity-a.reserved)-(b.capacity-b.reserved))[0];
+ if(rec){selectRoom(rec.id,false);setFloorFocus(rec.floor,'scenario')}
+ else{selectedRoom=null;generate()}
+}
+function allowedExport(){return !!scenarioKey&&!!selectedRoom&&!!capacity()&&el('reply').value.trim()!==''&&el('approved').checked}
+function invalidate(){el('approved').checked=false;setText('notice','');updateApproval()}
+function updateApproval(){
+ const valid=!!scenarioKey&&!!selectedRoom&&!!capacity()&&el('reply').value.trim()!=='';
+ if(!valid)el('approved').checked=false;
+ el('approved').disabled=!valid;
+ const ok=allowedExport();
+ el('download').disabled=!ok;el('copy').disabled=!ok;
+ el('approvalState').classList.toggle('approved',ok);
+ el('chatMain').classList.toggle('approved-chat',ok);
+ setText('approvalBadge',ok?'已核准':'等待核准');
+ setText('approvalDesc',ok?'草稿已確認，可以匯出或複製。這不會寄出任何訊息。':valid?'請核對回覆內容，再勾選下方確認欄。':'請先選擇情境與場地，並確認草稿及數字有效。');
+ setText('draftState',ok?'已核准':el('reply').value.trim()?'草稿 · 未核准':'待擬稿');
+ updateSteps();
+}
+function generate(){
+ if(!scenarioKey){setText('notice','請先選擇一個詢問情境。');render();return}
+ const s=scenarios[scenarioKey],a=capacity(),r=rooms.find(x=>x.id===selectedRoom);
+ const line=!a?'人數及容量資訊需再確認。':a.ok?'依目前示意容量（假設）試算，'+a.guests+' 人的需求暫時可容納；仍須確認實際空間與時段。':'依目前示意容量（假設），暫不符合 '+a.guests+' 人需求，建議確認其他時段或場地。';
+ const price=r?(r.price?'此空間公開標示的費用為 '+r.price+'，實際方案仍需確認。':'此空間的費用需確認。'):'';
+ el('reply').value='您好，謝謝您詢問'+s.type+'場地！\n\n'+(r?'本次試算場地為「'+r.floor+' '+r.name+'」。':'')+line+(price?'\n'+price:'')+'\n\n為了提供合適的方案，想再請您提供預計日期、詳細使用時間及設備需求。確認後我們會回覆可用時段、費用與相關規則。\n\n謝謝，期待有機會協助您的活動！';
+ invalidate();render();
+}
+function render(){
+ const rec=recommended(),a=capacity(),active=!!scenarioKey||!!selectedRoom;
+ paintRooms();
+ const recommendation=el('recommendation');
+ const recTitle=!active?'等待選擇情境':rec?'推薦：'+rec.floor+' '+rec.name:'目前沒有合適的場地';
+ const recDesc=!active?'選擇情境後，會跨樓層自動推薦可容納的最小空間。':rec?'新詢問 '+number('guests')+' 人；此場地剩 '+roomInfo(rec).remaining+' 位（示意容量）。':'請調整人數，或確認其他時段。';
+ if(recommendation.dataset.text!==recTitle+recDesc){
+  recommendation.replaceChildren(node('strong','',recTitle),node('p','',recDesc));recommendation.dataset.text=recTitle+recDesc;
+ }
+ const n=el('capacityStatus');let msg='',warning=false,warnDetail='';
+ const sel=rooms.find(x=>x.id===selectedRoom);
+ const label=r=>r.floor+' '+r.name;
+ if(!active){msg='請先選擇詢問情境或場地。'}
+ else if(!selectedRoom){msg='請選擇場地。';warning=true}
+ else if(!a){msg='請修正數字：容量與新詢問人數須為 1–500 的整數，已預留人數須為 0 到容量之間的整數。';warning=true;warnDetail=msg}
+ else if(!a.ok){
+  warning=true;msg='容量不足：剩餘 '+a.remaining+' 位，尚缺 '+(a.guests-a.remaining)+' 位。';
+  warnDetail='警示：目前手動選擇的場地容量不足。'+(rec?'建議改用「'+label(rec)+'」。':'請調整人數或場地。');
+ }else if(scenarioKey&&rec&&rec.id!==selectedRoom){
+  warning=true;msg='你已手動改選：剩餘 '+a.remaining+' 位，可容納 '+a.guests+' 人，但此場地不是首選。建議使用較小的「'+label(rec)+'」，保留大空間。';
+  warnDetail='注意：目前場地是手動改選，並非推薦場地。建議使用「'+label(rec)+'」。';
+ }else msg='容量暫足：剩餘 '+a.remaining+' 位，符合 '+a.guests+' 人需求。'+(scenarioKey?' 已套用推薦場地。':'');
+ if(sel)msg+=' '+priceText(sel)+'。';
+ if(!scenarioKey&&selectedRoom)msg+=' 請再選擇詢問情境以產生草稿。';
+ n.className='status '+(!active?'neutral':warning?'warn':'');
+ setText('capacityStatus',msg);
+ if(!a&&selectedRoom)el('capacity-section').querySelector('details').open=true;
+ if((!a||!a.ok)&&selectedRoom&&warning&&rec&&a)setText('capacityStatus',msg+' 建議改用「'+label(rec)+'」；你仍可保留手動選擇。');
+ const showRec=!!rec&&active&&(selectedRoom!==rec.id);
+ el('useRecommended').hidden=!showRec;
+ if(showRec)el('useRecommended').textContent='改用推薦場地：'+label(rec);
+ el('overrideWarning').hidden=!warnDetail;setText('overrideWarning',warnDetail);
+ for(const id of ['capacity','reserved','guests']){
+  const bad=number(id)===null||(id==='reserved'&&number('capacity')!==null&&number(id)>number('capacity'));
+  el(id).setAttribute('aria-invalid',String(active&&bad));
+ }
+ el('generate').disabled=!scenarioKey;
+ updateApproval();view?.update();
+}
+function updateSteps(){
+ const a=capacity();
+ const done=[
+  !!scenarioKey,
+  !!(scenarioKey&&selectedRoom&&a&&a.ok),
+  !!(scenarioKey&&el('reply').value.trim()),
+  allowedExport(),
+  estimateViewed&&estimateValid
+ ];
+ const current=done.findIndex(x=>!x);
+ document.querySelectorAll('#steps a').forEach((link,i)=>{
+  link.classList.toggle('done',done[i]);link.classList.toggle('current',i===current);
+  if(i===current)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current');
+  link.querySelector('.step-no').textContent=done[i]?'✓':String(i+1);
+  link.querySelector('.step-state').textContent=done[i]?'，已完成':'，尚未完成';
+ });
+ setText('flowCount',done.filter(Boolean).length+' / 5 完成');
+}
+
+let animationFrame=0;
+const shown={saved:0,monthly:0};
+function estimate(){
+ const v=number('volume'),m=number('manual'),a=number('assisted');
+ estimateValid=![v,m,a].includes(null);
+ for(const id of ['volume','manual','assisted'])el(id).setAttribute('aria-invalid',String(number(id)===null));
+ cancelAnimationFrame(animationFrame);
+ if(!estimateValid){
+  for(const id of ['before','after','saved','monthly'])setText(id,'—');
+  el('beforeBar').style.width='0%';el('afterBar').style.width='0%';
+  setText('impactError','請輸入有效整數：每週詢問 0–10000 件，處理時間 0–480 分鐘／件。');
+  setText('comparison','數值無效，無法試算。');setText('estimateLive','成效試算數值無效。');
+  shown.saved=0;shown.monthly=0;updateSteps();return;
+ }
+ setText('impactError','');
+ const before=v*m/60,after=v*a/60,saved=before-after,monthly=saved*4.33/8;
+ setText('before',before.toFixed(1)+' 小時');setText('after',after.toFixed(1)+' 小時');
+ setText('savedLabel',saved<0?'每週差異（增加工時）':'每週節省時間');
+ setText('monthlyLabel',monthly<0?'約等於每月增加工作天':'約等於每月工作天');
+ setText('assumption','約等於每月 '+monthly.toFixed(1)+' 個工作天。換算假設：每月 4.33 週、每個工作天 8 小時。');
+ const max=Math.max(before,after);
+ el('beforeBar').style.width=(estimateViewed&&max?before/max*100:0)+'%';
+ el('afterBar').style.width=(estimateViewed&&max?after/max*100:0)+'%';
+ const pct=before>0?Math.round(saved/before*100):0;
+ setText('comparison',before>0?(saved>=0?'每週工時減少 '+pct+'%':'每週工時增加 '+Math.abs(pct)+'%'):after>0?'使用後工時增加。':'目前每週工時為 0。');
+ setText('estimateLive','每週差異 '+saved.toFixed(1)+' 小時，約等於每月 '+monthly.toFixed(1)+' 個工作天。');
+ const from={...shown};
+ if(!estimateViewed){shown.saved=0;shown.monthly=0;setText('saved','0.0');setText('monthly','0.0')}
+ else if(motion.matches){shown.saved=saved;shown.monthly=monthly;setText('saved',saved.toFixed(1));setText('monthly',monthly.toFixed(1))}
+ else{
+  const start=performance.now(),duration=900;
+  const tick=now=>{
+   const t=motion.matches?1:Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3);
+   shown.saved=from.saved+(saved-from.saved)*ease;shown.monthly=from.monthly+(monthly-from.monthly)*ease;
+   setText('saved',shown.saved.toFixed(1));setText('monthly',shown.monthly.toFixed(1));
+   if(t<1)animationFrame=requestAnimationFrame(tick);
+  };
+  animationFrame=requestAnimationFrame(tick);
+ }
+ updateSteps();
+}
+document.querySelectorAll('input[name=scenario]').forEach(input=>input.addEventListener('change',()=>{if(input.checked)chooseScenario(input.value)}));
+for(const id of ['capacity','reserved','guests'])el(id).addEventListener('input',()=>{if(scenarioKey)generate();else{invalidate();render()}});
+el('useRecommended').addEventListener('click',()=>{const r=recommended();if(r){selectRoom(r.id,false);setFloorFocus(r.floor,'recommend');document.querySelector('#roomList [data-room="'+r.id+'"]').focus({preventScroll:true})}});
+el('generate').addEventListener('click',generate);
+el('reply').addEventListener('input',invalidate);
+el('approved').addEventListener('change',updateApproval);
+for(const id of ['volume','manual','assisted'])el(id).addEventListener('input',estimate);
+for(const b of document.querySelectorAll('#floorSwitch [data-floor]'))b.addEventListener('click',()=>setFloorFocus(b.dataset.floor,'switch'));
+el('download').addEventListener('click',()=>{
+ if(!allowedExport())return;
+ const u=URL.createObjectURL(new Blob([el('reply').value],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download='coworking-reply-draft.txt';a.click();
+ setTimeout(()=>URL.revokeObjectURL(u),1000);setText('notice','已準備下載；沒有寄出訊息。');
+});
+el('copy').addEventListener('click',async()=>{
+ if(!allowedExport())return;
+ try{await navigator.clipboard.writeText(el('reply').value);setText('notice','已複製；沒有寄出訊息。')}
+ catch{setText('notice','此瀏覽器限制剪貼簿，請手動選取草稿或下載。')}
+});
+document.querySelectorAll('.steps a').forEach(link=>link.addEventListener('click',e=>{
+ const target=document.querySelector(link.getAttribute('href'));if(!target)return;
+ e.preventDefault();target.scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'start'});target.focus({preventScroll:true});
+}));
+makeRooms();renderPlan();render();estimate();
+function markViewed(){if(estimateViewed)return;estimateViewed=true;estimate()}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){markViewed();observer.disconnect()}},{threshold:.2});
+ observer.observe(el('impact'));
+}else markViewed();
+motion.addEventListener('change',()=>{if(motion.matches&&estimateViewed)estimate()});
 </script>
 <script type="module">
-const map=document.getElementById('map'),status=document.getElementById('mapStatus');
-let renderer;
-try {
-  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9eee8);
-  const camera=new THREE.PerspectiveCamera(43,1,.1,100);
-  renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.domElement.setAttribute('aria-label','互動 3D 平面圖；可由場地清單鍵盤選擇');
-  scene.add(new THREE.HemisphereLight(0xffffff,0x7f8276,2.0));const sunlight=new THREE.DirectionalLight(0xffffff,2.0);sunlight.position.set(4,12,7);scene.add(sunlight);
-  const floor=new THREE.Mesh(new THREE.BoxGeometry(12,.16,9.4),new THREE.MeshStandardMaterial({color:0xc6cfbd}));floor.position.y=-.11;scene.add(floor);
-  const areas=[],materials=new Map();
-  for(const r of rooms){
-    const group=new THREE.Group();group.position.set(r.x,0,r.z);scene.add(group);
-    const material=new THREE.MeshStandardMaterial({color:r.color,roughness:.85,emissive:0x000000});materials.set(r.id,material);
-    const slab=new THREE.Mesh(new THREE.BoxGeometry(r.w,.20,r.d),material);slab.position.y=.05;slab.userData.room=r.id;group.add(slab);areas.push(slab);
-    const wallMat=new THREE.MeshStandardMaterial({color:0xf1f3ed});
-    for(const [x,z,w,d] of [[0,-r.d/2,r.w,.10],[-r.w/2,0,.10,r.d]]){const wall=new THREE.Mesh(new THREE.BoxGeometry(w,1.05,d),wallMat);wall.position.set(x,.57,z);group.add(wall)}
-    const tableCount=r.id==='event'?4:r.id==='studio'?3:r.id==='meeting'?1:2;
-    for(let i=0;i<tableCount;i++){const tx=(i-(tableCount-1)/2)*((r.w-.9)/Math.max(tableCount,1));const desk=new THREE.Mesh(new THREE.BoxGeometry(.85,.18,1.2),new THREE.MeshStandardMaterial({color:0xfff7df}));desk.position.set(tx,.50,0);group.add(desk);desk.userData.room=r.id;areas.push(desk);for(const chairZ of [-.85,.85]){const seat=new THREE.Mesh(new THREE.BoxGeometry(.42,.35,.42),new THREE.MeshStandardMaterial({color:0x48565b}));seat.position.set(tx,.32,chairZ);group.add(seat);}}
+
+const map=document.getElementById('map'),mapStatus=el('mapStatus');
+let renderer,controls;
+try{
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+ const {OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js');
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(32,1,.1,200);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.setClearColor(0x000000,0);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ const canvas=renderer.domElement;
+ canvas.setAttribute('aria-hidden','true');
+
+ scene.add(new THREE.HemisphereLight(0xfff6ea,0xa8907a,2.2));
+ const sun=new THREE.DirectionalLight(0xfff1dc,2.8);sun.position.set(-7,18,10);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:16,bottom:-14,near:1,far:60});
+ sun.shadow.bias=-.0005;sun.shadow.normalBias=.025;scene.add(sun);
+ const fill=new THREE.DirectionalLight(0xf6e2cf,.6);fill.position.set(8,8,-8);scene.add(fill);
+
+ const baseMat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+ const boxCache=new Map(),cylCache=new Map();
+ function box(parent,x,y,z,w,h,d,mat){
+  const key=[w,h,d].join(',');
+  if(!boxCache.has(key))boxCache.set(key,new THREE.BoxGeometry(w,h,d));
+  const m=new THREE.Mesh(boxCache.get(key),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+ }
+ function cyl(parent,x,y,z,rt,rb,h,mat,seg=20){
+  const key=[rt,rb,h,seg].join(',');
+  if(!cylCache.has(key))cylCache.set(key,new THREE.CylinderGeometry(rt,rb,h,seg));
+  const m=new THREE.Mesh(cylCache.get(key),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+ }
+
+ const SP=2.7;            // 樓層間距（全部）
+ const GAP=1.9;          // 聚焦時額外拉開的距離
+ const SLAB_W=12.6,SLAB_D=9.4;
+ const floorIndex={};floors.forEach((f,i)=>floorIndex[f.id]=i);
+ const floorGroups={},floorState={};
+ const edgeMat=baseMat('#3a2c22'),slabMat=baseMat('#fbf6ee'),topMat=baseMat('#efe4d4'),thinMat=baseMat('#e6d6c0');
+
+ // 地面與入口台階
+ const site=new THREE.Group();scene.add(site);
+ box(site,0,-.62,0,14.2,.36,10.8,baseMat('#3a2a20'));
+ box(site,0,-.40,0,14.2,.1,10.8,baseMat('#f7efe3'));
+ box(site,0,.02,5.75,3.0,.18,.5,baseMat('#efe1cc'));
+ box(site,0,-.12,6.1,3.6,.14,.4,baseMat('#e6d4ba'));
+
+ const models=new Map(),pickables=[];
+ function plant(g,p,x,z,scale=1){
+  cyl(g,x,.30*scale+.12,z,.20*scale,.15*scale,.36*scale,p.pot,12);
+  const leafGeo=new THREE.IcosahedronGeometry(.34*scale,1);
+  [[0,.76,0,1],[.15,.58,.08,.75],[-.13,.62,-.08,.8]].forEach(([dx,y,dz,s])=>{
+   const leaf=new THREE.Mesh(leafGeo,p.leaf);leaf.position.set(x+dx*scale,.12+y*scale,z+dz*scale);leaf.scale.set(s,1.35*s,s);leaf.castShadow=true;g.add(leaf);
+  });
+ }
+ function chair(g,p,x,z,rot=0){
+  const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=rot;g.add(c);
+  box(c,0,.43,0,.36,.09,.36,p.chair);
+  box(c,0,.65,.16,.36,.39,.07,p.chair);
+  for(const dx of [-.13,.13])for(const dz of [-.13,.13])box(c,dx,.27,dz,.045,.28,.045,p.dark);
+ }
+ function table(g,p,x,z,w,d){
+  box(g,x,.75,z,w,.10,d,p.wood);
+  for(const dx of [-1,1])for(const dz of [-1,1])box(g,x+dx*(w/2-.12),.44,z+dz*(d/2-.12),.07,.53,.07,p.dark);
+ }
+ function sofa(g,p,x,z,rot,len=1.85){
+  const s=new THREE.Group();s.position.set(x,.02,z);s.rotation.y=rot;g.add(s);
+  box(s,0,.39,0,len,.28,.72,p.soft);
+  box(s,0,.72,-.30,len,.65,.18,p.chair);
+  box(s,-len/2+.07,.56,0,.17,.47,.76,p.chair);box(s,len/2-.07,.56,0,.17,.47,.76,p.chair);
+  box(s,0,.22,0,len-.2,.15,.55,p.dark);
+ }
+
+ // 樓板
+ for(const f of floors){
+  const i=floorIndex[f.id];
+  const g=new THREE.Group();g.position.y=i*SP;scene.add(g);
+  floorGroups[f.id]=g;
+  const thin=f.id==='2F';
+  // 每層各自的樓板材質，淡出時不會互相影響
+  box(g,0,-.2,0,SLAB_W+.3,.26,SLAB_D+.3,edgeMat.clone());
+  box(g,0,-.04,0,SLAB_W,.1,SLAB_D,slabMat.clone());
+  box(g,0,.015,0,SLAB_W-.3,.02,SLAB_D-.3,(thin?thinMat:topMat).clone());
+  if(thin){
+   // 2F 入園走廊：狹長走道、入口門與指標
+   box(g,0,.05,0,9.6,.06,1.7,baseMat('#e2c49c'));
+   for(let x=-4.4;x<4.6;x+=.55)box(g,x,.085,0,.02,.006,1.6,baseMat('#cfa97c'));
+   box(g,-5.0,.75,0,.18,1.5,2.3,baseMat('#fbf6ee'));
+   box(g,-4.9,.7,0,.06,1.3,1.5,baseMat('#b9694a'));
+   box(g,4.6,.55,-.2,.5,1.1,.12,baseMat('#eaa45d'));
+   plant(g,{pot:baseMat('#c98a5c'),leaf:baseMat('#7d9463')},3.6,2.6,.9);
+   plant(g,{pot:baseMat('#c98a5c'),leaf:baseMat('#7d9463')},-3.4,-2.6,.8);
   }
-  let angle=Math.PI/4;
-  function draw(){camera.position.set(Math.sin(angle)*13,12,Math.cos(angle)*13);camera.lookAt(0,0,0);renderer.render(scene,camera)}
-  function resize(){const w=Math.max(map.clientWidth,200),h=Math.max(300,Math.min(420,w*.68));renderer.setSize(w,h,false);renderer.domElement.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix();draw()}
-  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('click',ev=>{const box=renderer.domElement.getBoundingClientRect();pointer.x=((ev.clientX-box.left)/box.width)*2-1;pointer.y=-((ev.clientY-box.top)/box.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(areas,false)[0];if(hit)selectRoom(hit.object.userData.room)});
-  document.getElementById('fallbackPlan').hidden=true;document.getElementById('fallbackPlan').style.display='none';map.appendChild(renderer.domElement);new ResizeObserver(resize).observe(map);
-  window.renderRoomSelection=(id)=>{for(const [key,mat] of materials)mat.emissive.setHex(key===id?0x2b6650:0x000000);draw()};
-  for(const [id,delta] of [['rotateLeft',-.45],['rotateRight',.45],['resetView',0]]){const b=document.getElementById(id);b.disabled=false;b.addEventListener('click',()=>{angle=delta?angle+delta:Math.PI/4;draw()})}
-  resize();window.renderRoomSelection(selectedRoom);status.textContent='3D 空間圖已載入；點選空間區域或使用右側清單。所有配置均為虛構。';
-} catch {renderer?.dispose();status.textContent='3D 無法載入（網路或 WebGL 不支援）；可繼續使用平面圖和所有營運功能。'}
+  // 樓梯／電梯核
+  const core=baseMat('#f8f1e5'),coreTrim=baseMat('#c07324');
+  const cx=-5.45,cz=-3.55;
+  box(g,cx,SP/2-.1,cz,1.25,SP-.3,1.35,core);
+  box(g,cx+.64,.62,cz,.03,.95,.62,baseMat('#8a6a52'));
+  box(g,cx+.66,.62,cz,.01,.95,.02,coreTrim);
+  for(let k=0;k<5;k++)box(g,cx-.05,.12+k*.2,cz+.7,.95,.08,.16+k*.0,baseMat('#dcc7aa'));
+  floorState[f.id]={g,index:i,target:i*SP,opacity:1,targetOpacity:1,mats:null};
+ }
+
+ // 溜滑梯：每層一段螺旋滑道，堆疊時連成一座
+ const slideMat=new THREE.MeshStandardMaterial({color:'#eaa45d',roughness:.45});
+ const railMat=new THREE.MeshStandardMaterial({color:'#c07324',roughness:.5});
+ const slideC=new THREE.Vector3(6.55,.0,.35),slideR=1.0;
+ function helixPoint(y,a,r=slideR){return new THREE.Vector3(slideC.x+Math.cos(a)*r,y,slideC.z+Math.sin(a)*r)}
+ for(const f of floors){
+  const i=floorIndex[f.id];if(i===0)continue;
+  const g=floorGroups[f.id];
+  const a0=(i-1)*Math.PI*1.15, a1=i*Math.PI*1.15;
+  const pts=[];
+  for(let k=0;k<=18;k++){const t=k/18;pts.push(helixPoint(.08+SP*t,a0+(a1-a0)*t))}
+  const curve=new THREE.CatmullRomCurve3(pts);
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,36,.24,10,false),slideMat.clone());tube.castShadow=true;g.add(tube);
+  for(const side of [-1,1]){
+   const rp=[];for(let k=0;k<=18;k++){const t=k/18;const a=a0+(a1-a0)*t;const p=helixPoint(.2+SP*t,a,slideR+side*.24);rp.push(p)}
+   const rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp),36,.05,6,false),railMat.clone());g.add(rail);
+  }
+  // 中央支柱
+  cyl(g,slideC.x,SP/2,slideC.z,.09,.09,SP,baseMat('#8a6a52'),10);
+  // 滑道與樓板之間的小平台
+  {const a=a0;const p0=helixPoint(.1,a);box(g,(p0.x+SLAB_W/2-.6)/2,.08,p0.z,Math.abs(p0.x-SLAB_W/2)+.8,.08,.7,baseMat('#f1dcc0'))}
+ }
+ // 溜滑梯出口
+ {const g=floorGroups['2F'];const end=helixPoint(.1,0);box(g,end.x,.12,end.z+.0,.7,.12,.7,slideMat);}
+
+ for(const r of rooms){
+  const g=new THREE.Group();g.position.set(r.x,0,r.z);floorGroups[r.floor].add(g);
+  const p={};
+  const colors={floor:r.color,wall:'#fffaf2',cap:'#ecdcc6',wood:'#f1dcb8',dark:'#4a382c',chair:r.id==='lounge'||r.id==='cafe'?'#9a6a4a':'#5a4638',leaf:'#7d9463',pot:'#c98a5c',soft:'#fff6e8',rug:'#f3e4cc'};
+  for(const [k,c] of Object.entries(colors))p[k]=baseMat(c);
+  box(g,0,.08,0,r.w,.16,r.d,p.floor);
+  const hw=r.w/2,hd=r.d/2;
+  const small=r.w<2.6;
+  if(r.id==='booth'){
+   // 電話亭：玻璃小亭
+   const glass=new THREE.MeshStandardMaterial({color:'#f3e3cf',roughness:.3,transparent:true,opacity:.55});
+   box(g,0,.85,0,r.w-.2,1.5,r.d-.2,glass);
+   box(g,0,1.64,0,r.w, .08,r.d,p.dark);
+   box(g,0,.62,-.2,.7,.06,.4,p.wood);
+  }else{
+   box(g,0,.62,-hd+.06,r.w,.95,.12,p.wall);
+   box(g,-hw+.06,.62,0,.12,.95,r.d,p.wall);
+   box(g,0,1.12,-hd+.06,r.w+.02,.05,.16,p.cap);
+   box(g,-hw+.06,1.12,0,.16,.05,r.d+.02,p.cap);
+   if(!small){
+    const n=Math.max(1,Math.floor(r.w/1.7));
+    for(let k=0;k<n;k++){
+     const x=-hw+.9+k*((r.w-1.8)/Math.max(1,n-1)||0);
+     box(g,n===1?0:x,.72,-hd+.13,1.0,.52,.025,p.dark);
+     box(g,n===1?0:x,.72,-hd+.15,.9,.42,.025,baseMat('#f6d7ad'));
+    }
+   }else{
+    box(g,0,.72,-hd+.13,r.w-.7,.5,.025,p.dark);
+    box(g,0,.72,-hd+.15,r.w-.84,.4,.025,baseMat('#f6d7ad'));
+   }
+  }
+  if(r.id==='cafe'){
+   box(g,-1.6,.55,-.9,1.8,.8,.7,p.dark);box(g,-1.6,.98,-.9,1.9,.06,.8,p.wood);
+   for(const [x,z] of [[.6,-.6],[1.9,.6],[.4,1.0]]){
+    cyl(g,x,.7,z,.42,.42,.07,p.wood,20);cyl(g,x,.42,z,.06,.1,.5,p.dark,10);
+    chair(g,p,x,z+.7,0);chair(g,p,x+.7,z,-Math.PI/2);
+   }
+  }else if(r.id==='focus'){
+   for(const z of [-2.1,-.6,.9])for(const x of [-.9,.9]){
+    table(g,p,x,z,1.3,.6);chair(g,p,x,z+.55,0);
+    box(g,x,.95,z-.15,.42,.32,.04,p.dark);
+   }
+  }else if(r.id==='podcast'){
+   cyl(g,0,.18,0,.8,.8,.03,p.rug,24);
+   table(g,p,0,0,1.2,.7);
+   chair(g,p,-.4,.62,0);chair(g,p,.4,.62,0);
+   for(const x of [-.3,.3]){cyl(g,x,.98,-.05,.02,.02,.36,p.dark,8);box(g,x,1.2,-.05,.08,.14,.08,p.dark)}
+  }else if(r.id==='media'){
+   box(g,0,.95,-hd+.16,1.6,.85,.05,p.dark);
+   box(g,0,.95,-hd+.19,1.48,.74,.02,baseMat('#f8e3bf'));
+   sofa(g,p,0,.7,Math.PI,1.6);
+  }else if(r.id==='workshop'){
+   box(g,-1.2,.95,-hd+.16,1.5,.8,.05,p.soft);
+   for(const z of [-.2,.95])for(const x of [-1.2,.2,1.5]){table(g,p,x,z,.9,.55);chair(g,p,x,z+.5,0)}
+  }else if(r.id==='lounge'){
+   cyl(g,-.2,.18,0,1.25,1.25,.035,p.rug,36);
+   sofa(g,p,-.3,-.85,0,1.7);sofa(g,p,-.3,.85,Math.PI,1.7);
+   cyl(g,-.3,.5,0,.38,.38,.07,p.wood,24);cyl(g,-.3,.32,0,.1,.14,.32,p.dark,12);
+   chair(g,p,1.35,.1,-Math.PI/2);
+  }else if(r.id==='bar'){
+   box(g,-.55,.58,-1.6,1.1,.9,2.6,p.dark);box(g,-.55,1.06,-1.6,1.25,.06,2.75,p.wood);
+   for(const z of [-2.4,-1.6,-.8]){cyl(g,.55,.62,z,.2,.2,.06,p.chair,16);cyl(g,.55,.34,z,.04,.06,.5,p.dark,8)}
+   box(g,-hw+.2,1.25,-1.6,.12,.9,2.4,p.wood);
+   for(const z of [-2.3,-1.6,-.9])cyl(g,-hw+.2,1.35,z,.07,.07,.22,baseMat('#7d8f5a'),8);
+   table(g,p,.3,1.9,.8,.8);chair(g,p,.3,2.55,0);chair(g,p,1.0,1.9,-Math.PI/2);
+  }else if(r.id==='hall'){
+   box(g,0,.3,-2.35,5.2,.3,1.3,p.dark);
+   box(g,0,1.15,-3.05,3.2,1.5,.08,baseMat('#7a3f2a'));
+   box(g,0,1.15,-3.0,2.9,1.25,.02,baseMat('#f7e2bf'));
+   for(let row=0;row<4;row++)for(let col=0;col<8;col++)chair(g,p,-2.8+col*.8,-.9+row*.8,0);
+  }
+  if(!small&&r.id!=='hall')plant(g,p,hw-.45,hd-.45,.7);
+  const outline=new THREE.Group();g.add(outline);outline.visible=false;
+  const om=new THREE.MeshBasicMaterial({color:'#3a2c22'});
+  const ow=r.w+.18,od=r.d+.18;
+  box(outline,0,.1,-od/2,ow,.13,.09,om);box(outline,0,.1,od/2,ow,.13,.09,om);
+  box(outline,-ow/2,.1,0,.09,.13,od,om);box(outline,ow/2,.1,0,.09,.13,od,om);
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+   box(outline,sx*ow/2,.43,sz*od/2,.065,.7,.065,om);
+   box(outline,sx*(ow/2-.22),.77,sz*od/2,.50,.055,.065,om);
+   box(outline,sx*ow/2,.77,sz*(od/2-.22),.065,.055,.50,om);
+  }
+  const rise=box(g,0,-.16,0,r.w-.12,.32,r.d-.12,om);rise.visible=false;
+  g.traverse(o=>{if(o.isMesh){o.userData.room=r.id;pickables.push(o)}});
+  const all=new Set();g.traverse(o=>{if(o.isMesh&&o.material!==om)all.add(o.material)});
+  const palette=[...all].map(m=>[m,m.color.clone()]);
+  models.set(r.id,{g,palette,outline,om,rise,target:0,gray:false,floor:r.floor});
+ }
+
+ // 收集每層材質，供淡出使用
+ for(const f of floors){
+  const set=new Set();
+  floorGroups[f.id].traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>set.add(m))}});
+  floorState[f.id].mats=[...set].map(m=>({m,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite}));
+ }
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.12}));
+ shadow.rotation.x=-Math.PI/2;shadow.position.y=-.82;shadow.receiveShadow=true;scene.add(shadow);
+
+ const layer=node('div','label-layer');map.append(canvas,layer);
+ const labels=new Map();
+ for(const r of rooms){
+  const b=node('button','room-label');b.type='button';b.tabIndex=-1;b.setAttribute('aria-hidden','true');
+  b.innerHTML='<span class="room-label-inner"><b>'+r.name+'</b><span class="label-seats"></span></span>';
+  b.addEventListener('pointerdown',stopRotation);
+  b.addEventListener('click',()=>{stopRotation();selectRoom(r.id,true)});
+  layer.appendChild(b);labels.set(r.id,b);
+ }
+ const floorLabels={};
+ for(const f of floors){
+  const d=node('div','floor-label');d.innerHTML='<b>'+f.id+'</b><span>'+f.name+'</span>';d.setAttribute('aria-hidden','true');
+  layer.appendChild(d);floorLabels[f.id]=d;
+ }
+
+ controls=new OrbitControls(camera,canvas);
+ controls.enableDamping=true;controls.dampingFactor=.18;
+ controls.enablePan=false;controls.enableZoom=false;
+ controls.minPolarAngle=.42;controls.maxPolarAngle=1.15;
+ controls.rotateSpeed=.65;controls.autoRotate=false;
+ controls.target.set(0,3.6,0);
+ let auto=!motion.matches,visible=true,failed=false,last=performance.now(),rotationTime=0;
+ const initialAngle=.55;
+ let camAnim=null;
+
+ function floorTargetY(f){
+  const i=floorIndex[f];
+  if(floorFocus==='all')return i*SP;
+  const k=floorIndex[floorFocus];
+  return i*SP+(i-k)*GAP;
+ }
+ function applyFloorTargets(){
+  for(const f of floors){
+   const s=floorState[f.id];
+   s.target=floorTargetY(f.id);
+   s.targetOpacity=(floorFocus==='all'||floorFocus===f.id)?1:.16;
+   if(motion.matches){s.g.position.y=s.target;setFloorOpacity(s,s.targetOpacity)}
+  }
+  dirty=true;
+ }
+ function setFloorOpacity(s,o){
+  if(Math.abs(s.opacity-o)<.002)return;
+  s.opacity=o;
+  const faded=o<.985;
+  for(const e of s.mats){
+   e.m.transparent=faded?true:e.transparent;
+   e.m.opacity=faded?e.opacity*o:e.opacity;
+   e.m.depthWrite=faded?false:e.depthWrite;
+  }
+  s.g.visible=o>.03;
+ }
+
+ function bounds(){
+  // 依目前（目標）樓層位置估算模型範圍
+  let minY=Infinity,maxY=-Infinity;
+  for(const f of floors){const y=floorTargetY(f.id);minY=Math.min(minY,y-.5);maxY=Math.max(maxY,y+2.0)}
+  return {minY:Math.min(minY,-.8),maxY};
+ }
+ function framePoints(){
+  const b=bounds();const pts=[];
+  const xs=[-7.3,7.3],zs=[-5.4,6.4];
+  for(const x of xs)for(const z of zs){pts.push([x,b.minY,z]);pts.push([x,b.maxY,z])}
+  pts.push([slideC.x+slideR+.4,b.maxY,slideC.z]);
+  return pts;
+ }
+ function targetY(){const b=bounds();return (b.minY+b.maxY)/2-(floorFocus==='all'?.2:.1)}
+ function distance(ty){
+  const probe=camera.clone();
+  const polar=floorFocus==='all'?.98:1.0;
+  const pts=framePoints();
+  let lo=8,hi=120;
+  for(let k=0;k<18;k++){
+   const d=(lo+hi)/2;let fits=true;
+   for(const angle of [0,.55,1.1,Math.PI/2,Math.PI,Math.PI*1.5,2.6]){
+    probe.position.set(Math.sin(angle)*Math.sin(polar)*d,ty+Math.cos(polar)*d,Math.cos(angle)*Math.sin(polar)*d);
+    probe.lookAt(0,ty,0);probe.updateMatrixWorld();
+    for(const [x,y,z] of pts){
+     const v=new THREE.Vector3(x,y,z).project(probe);
+     if(Math.abs(v.x)>.95||v.y<-.9||v.y>.9)fits=false;
+    }
+    const top=new THREE.Vector3(0,bounds().maxY+.9,0).project(probe);
+    if(top.y>.8)fits=false;
+   }
+   if(fits)hi=d;else lo=d;
+  }
+  return hi*.94;
+ }
+ function cameraGoal(angle){
+  const ty=targetY(),d=distance(ty),polar=floorFocus==='all'?.98:1.0;
+  const a=angle??currentAngle();
+  return {target:new THREE.Vector3(0,ty,0),pos:new THREE.Vector3(Math.sin(a)*Math.sin(polar)*d,ty+Math.cos(polar)*d,Math.cos(a)*Math.sin(polar)*d)};
+ }
+ function currentAngle(){return Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z)}
+ function setCamera(angle=initialAngle){
+  const g=cameraGoal(angle);controls.target.copy(g.target);camera.position.copy(g.pos);camera.lookAt(controls.target);
+ }
+ function moveCamera(animate){
+  const g=cameraGoal(initialAngle);
+  if(!animate||motion.matches){camAnim=null;controls.target.copy(g.target);camera.position.copy(g.pos);camera.lookAt(controls.target);controls.update();dirty=true;return}
+  camAnim={t:0,fromT:controls.target.clone(),toT:g.target,fromP:camera.position.clone(),toP:g.pos};
+  dirty=true;
+ }
+ function stopRotation(){
+  if(!auto)return;
+  auto=false;
+  if(!failed)setText('mapStatus',window.innerWidth<=760?'拖曳旋轉，點選空間。':'拖曳可旋轉視角，點選空間即可選擇。');
+ }
+ controls.addEventListener('start',()=>{stopRotation();camAnim=null});
+ map.addEventListener('pointerdown',stopRotation);
+ map.addEventListener('keydown',e=>{
+  const keys={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]};
+  if(!keys[e.key]||e.target!==map)return;
+  e.preventDefault();stopRotation();camAnim=null;
+  const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);
+  s.theta+=keys[e.key][0];s.phi=THREE.MathUtils.clamp(s.phi+keys[e.key][1],controls.minPolarAngle,controls.maxPolarAngle);
+  camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));controls.update();dirty=true;
+ });
+ let dirty=true;
+ function resize(){
+  const w=map.clientWidth,h=map.clientHeight;if(!w||!h||failed)return;
+  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+  if(!camAnim){
+   const offset=camera.position.clone().sub(controls.target);
+   if(offset.lengthSq()<1)setCamera();
+   else{offset.setLength(distance(targetY()));camera.position.copy(controls.target).add(offset)}
+  }
+  controls.update();dirty=true;
+ }
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ function hit(e){
+  const rect=canvas.getBoundingClientRect();
+  pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+  raycaster.setFromCamera(pointer,camera);
+  const hits=raycaster.intersectObjects(pickables,false);
+  for(const h of hits){
+   const id=h.object.userData.room;if(!id)continue;
+   const f=floorOf(id);
+   if(floorFocus!=='all'&&f!==floorFocus)continue;
+   return id;
+  }
+  return null;
+ }
+ let down=null;
+ canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){if(down)down.moved=true;return}
+  down={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>7)down.moved=true;
+  if(e.pointerType==='mouse'&&!down)canvas.style.cursor=hit(e)?'pointer':'grab';
+ });
+ canvas.addEventListener('pointerup',e=>{
+  if(down&&down.id===e.pointerId&&!down.moved&&e.button===0){
+   const id=hit(e);if(id)selectRoom(id,true);
+  }
+  down=null;
+ });
+ canvas.addEventListener('pointercancel',()=>{down=null});
+ const gray=new THREE.Color('#bdb5aa');
+ function labelsVisibleFor(f){return floorFocus!=='all'&&floorFocus===f}
+ function update(){
+  const rec=recommended();
+  for(const r of rooms){
+   const m=models.get(r.id),st=statusFor(r,rec),selected=selectedRoom===r.id;
+   const insufficient=st.kind==='insufficient';
+   if(m.gray!==insufficient){
+    for(const [mat,c] of m.palette){mat.color.copy(c);if(insufficient)mat.color.lerp(gray,.88)}
+    m.gray=insufficient;
+   }
+   m.outline.visible=selected;m.rise.visible=selected;
+   m.om.color.set(insufficient?'#92551f':'#3a2c22');
+   m.target=selected ? .5 : 0;
+   if(motion.matches)m.g.position.y=m.target;
+   const label=labels.get(r.id);
+   label.classList.toggle('selected',selected);label.classList.toggle('insufficient',insufficient);
+   label.querySelector('.label-seats').textContent=!st.i.valid?'不足 · 待修正':insufficient?'不足 · 剩 '+st.i.remaining+' 位':'剩 '+st.i.remaining+' 位';
+  }
+  dirty=true;
+ }
+ function setFloor(f){
+  applyFloorTargets();
+  auto=false;
+  moveCamera(true);
+  const name=f==='all'?'全部樓層':f+' '+floors.find(x=>x.id===f).name;
+  setText('mapStatus',f==='all'?'顯示 2F–5F 全部樓層；選擇樓層可拉開並聚焦。':'已聚焦 '+name+'；其他樓層淡出。拖曳可旋轉。');
+ }
+ const reset=()=>{
+  controls.enableDamping=false;controls.update();
+  camAnim=null;setCamera();controls.update();controls.saveState();controls.enableDamping=true;
+  auto=false;dirty=true;
+  setText('mapStatus',window.innerWidth<=760?'已重設視角；可拖曳旋轉。':'已重設視角；拖曳可旋轉，點選空間即可選擇。');
+ };
+ el('resetView').addEventListener('click',reset);
+ motion.addEventListener('change',()=>{
+  if(motion.matches){auto=false;camAnim=null;for(const m of models.values())m.g.position.y=m.target;applyFloorTargets();moveCamera(false)}
+ });
+
+ function fallback(){
+  if(failed)return;failed=true;view=null;
+  controls.dispose();canvas.remove();layer.remove();renderer.dispose();
+  map.classList.remove('is-3d');map.removeAttribute('tabindex');
+  el('resetView').disabled=true;
+  setText('mapStatus','3D 無法載入（網路或 WebGL 不支援）；可繼續使用分樓層平面圖和所有營運功能。');
+ }
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
+ setCamera();controls.saveState();
+ const ro=new ResizeObserver(resize);ro.observe(map);resize();
+ const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)dirty=true});io.observe(map);
+ map.classList.add('is-3d');
+ view={update,setFloor};update();el('resetView').disabled=false;
+ if(floorFocus!=='all')setFloor(floorFocus);
+ setText('mapStatus',window.innerWidth<=760?'拖曳旋轉，點選空間；上方可切換樓層。':auto?'拖曳可旋轉視角，點選空間即可選擇。模型會緩慢轉動。':'拖曳可旋轉視角，點選空間即可選擇。');
+ controls.addEventListener('change',()=>{dirty=true});
+ const projected=new THREE.Vector3();
+ function overlapArea(p,q,pad){
+  const ox=Math.min(p.x+p.lw,q.x+q.lw)-Math.max(p.x,q.x)+pad;
+  const oy=Math.min(p.y+p.lh,q.y+q.lh)-Math.max(p.y,q.y)+pad;
+  return ox>0&&oy>0?ox*oy:0;
+ }
+ function place(items,w,h,fixed=[]){
+  // 以房間投影點為錨，往上、往左右與往下尋找不重疊的位置，讓標籤盡量靠近自己的房間
+  const placed=[...fixed];
+  items.sort((a,b)=>a.ay-b.ay);
+  for(const p of items){
+   const cands=[];
+   const cx=p.ax-p.lw/2, top=p.ay-p.lh-(p.leader??12);
+   cands.push([cx,top]);
+   for(let k=1;k<=6;k++){
+    cands.push([cx,top-k*(p.lh+6)]);
+    cands.push([cx-k*26,top],[cx+k*26,top]);
+    cands.push([cx-k*26,top-p.lh-6],[cx+k*26,top-p.lh-6]);
+   }
+   cands.push([cx,p.ay+14],[cx-p.lw*.6,p.ay+14],[cx+p.lw*.6,p.ay+14]);
+   let best=null,bestScore=Infinity;
+   for(const [x0,y0] of cands){
+    const x=THREE.MathUtils.clamp(x0,4,Math.max(4,w-p.lw-4)), y=THREE.MathUtils.clamp(y0,4,Math.max(4,h-p.lh-4));
+    const c={x,y,lw:p.lw,lh:p.lh};
+    let ov=0;for(const q of placed)ov+=overlapArea(c,q,5);
+    const dist=Math.hypot(x-x0,y-y0)+Math.hypot(x-cx,y-top)*.35;
+    const score=ov*50+dist;
+    if(score<bestScore){bestScore=score;best=c}
+    if(ov===0&&dist<1)break;
+   }
+   p.x=best.x;p.y=best.y;placed.push(p);
+   p.elm.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px)';
+  }
+ }
+ function frame(now){
+  if(failed)return;
+  requestAnimationFrame(frame);
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(!visible||document.hidden)return;
+  if(auto&&!motion.matches&&!camAnim&&floorFocus==='all'){
+   rotationTime+=dt;
+   const next=initialAngle+Math.sin(rotationTime*.16)*.42;
+   const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);
+   s.theta=next;camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));dirty=true;
+  }
+  if(camAnim){
+   camAnim.t=Math.min(1,camAnim.t+dt/0.85);
+   const e=1-Math.pow(1-camAnim.t,3);
+   controls.target.lerpVectors(camAnim.fromT,camAnim.toT,e);
+   camera.position.lerpVectors(camAnim.fromP,camAnim.toP,e);
+   if(camAnim.t>=1)camAnim=null;
+   dirty=true;
+  }
+  controls.update();
+  const k=motion.matches?1:1-Math.exp(-dt*7);
+  for(const f of floors){
+   const s=floorState[f.id];
+   const dy=s.target-s.g.position.y;
+   if(Math.abs(dy)>.002){s.g.position.y+=dy*k;dirty=true}else if(dy!==0){s.g.position.y=s.target;dirty=true}
+   if(Math.abs(s.targetOpacity-s.opacity)>.002){setFloorOpacity(s,s.opacity+(s.targetOpacity-s.opacity)*(motion.matches?1:1-Math.exp(-dt*8)));dirty=true}
+   else if(s.opacity!==s.targetOpacity){setFloorOpacity(s,s.targetOpacity);dirty=true}
+  }
+  for(const m of models.values()){
+   const diff=m.target-m.g.position.y;
+   if(Math.abs(diff)>.001){m.g.position.y+=diff*(motion.matches?1:1-Math.exp(-dt*12));dirty=true}
+   else if(diff!==0){m.g.position.y=m.target;dirty=true}
+  }
+  if(!dirty)return;
+  renderer.render(scene,camera);
+  const w=map.clientWidth,h=map.clientHeight;
+  const fixed=[];
+  for(const f of floors){
+   const d=floorLabels[f.id];
+   const show=floorFocus==='all'||floorFocus===f.id;
+   d.style.display=show?'':'none';
+   d.classList.toggle('active',floorFocus===f.id);
+   if(!show)continue;
+   const fy=floorGroups[f.id].position.y;
+   projected.set(-SLAB_W/2-.1,fy+.2,SLAB_D/2+.1).project(camera);
+   const lw=d.offsetWidth,lh=d.offsetHeight;
+   const x=THREE.MathUtils.clamp((projected.x*.5+.5)*w-lw*.85,4,w-lw-4);
+   const y=THREE.MathUtils.clamp((-projected.y*.5+.5)*h-lh/2,4,h-lh-4);
+   d.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+   fixed.push({x,y,lw,lh});
+  }
+  const items=[];
+  for(const r of rooms){
+   const label=labels.get(r.id);
+   const show=labelsVisibleFor(r.floor);
+   label.style.display=show?'':'none';
+   if(!show)continue;
+   const m=models.get(r.id);
+   const fy=floorGroups[r.floor].position.y;
+   projected.set(r.x,fy+1.35+m.g.position.y,r.z).project(camera);
+   items.push({elm:label,lw:label.offsetWidth,lh:label.offsetHeight,ax:(projected.x*.5+.5)*w,ay:(-projected.y*.5+.5)*h});
+  }
+  place(items,w,h,fixed);
+  for(const r of rooms)labels.get(r.id).style.zIndex=selectedRoom===r.id?'3':'1';
+  const angle=currentAngle();
+  el('compass').style.transform='rotate('+(-angle)+'rad)';
+  dirty=false;
+ }
+ requestAnimationFrame(frame);
+}catch(error){
+ view=null;controls?.dispose();
+ if(renderer){renderer.domElement.remove();renderer.dispose()}
+ map.querySelector('.label-layer')?.remove();
+ map.classList.remove('is-3d');map.removeAttribute('tabindex');
+ el('resetView').disabled=true;
+ setText('mapStatus','3D 無法載入（網路或 WebGL 不支援）；可繼續使用分樓層平面圖和所有營運功能。');
+}
 </script>
-</body></html>
+</body>
+</html>
