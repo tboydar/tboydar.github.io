@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>共工小幫手｜Coworking Ops Lab</title>
+<style>
+:root{color-scheme:light;--navy:#122c38;--ink:#183540;--muted:#567078;--teal:#167368;--line:#dce6e5;--bg:#eef4f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}header{background:var(--navy);color:white;padding:36px 24px 54px}.wrap{max-width:1080px;margin:auto}.eyebrow{font-size:13px;letter-spacing:.14em;font-weight:700;color:#b2ddd0}h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:12px 0}header p{max-width:700px;color:#deede9;margin:12px 0 0}.badge{display:inline-block;background:#d1e9df;color:#175c50;padding:5px 10px;border-radius:50px;font-size:12px;font-weight:700}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 20px 30px;margin-top:-28px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 5px 22px #0d333b0b}.wide{grid-column:1/-1}.section{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.12em;margin:0}h2{font-size:22px;margin:5px 0 16px}label{display:block;font-weight:650;margin:10px 0 5px}select,input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:#f8fbf9;padding:10px;border:1px solid #b8cbc7;border-radius:8px}select,input,textarea,button{outline-offset:3px}textarea{min-height:190px;resize:vertical}button{font:inherit;font-weight:700;border:1px solid #167368;background:#167368;color:white;border-radius:8px;padding:10px 15px;cursor:pointer}button.secondary{background:white;color:#10665b}button:disabled{opacity:.48;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hint,small{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:15px;background:#eff8f3;border-radius:12px}.metric strong{font-size:28px;display:block;line-height:1.4}.metric span{font-size:13px;color:#365d55}.inquiry{background:#f4f7f7;border-left:4px solid #78b4a5;padding:12px 16px;margin:14px 0;border-radius:6px}.checks{padding-left:20px}.status{padding:10px 14px;border-radius:8px;background:#eef7f2;margin-top:12px;font-weight:650}.warn{background:#fff1d6;color:#784c02}#map{min-height:300px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#e9eee8;display:grid;place-items:center}#map canvas{width:100%;height:100%;display:block;touch-action:pan-y}.map-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}.room-list{display:grid;gap:8px;align-content:start}.room-choice{background:#f4f8f5;color:#193a40;border:1px solid #bccec6;text-align:left;font-weight:600}.room-choice[aria-pressed=true]{background:#d3eadc;border:2px solid #167368}.room-choice small{display:block}.map-legend{font-size:13px;color:#365d55;margin-top:10px}.fallback-plan{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:95%;padding:15px}.fallback-plan button{min-height:96px;font-size:14px}.fallback-plan button[aria-pressed=true]{outline:3px solid #17483a}footer{padding:4px 20px 30px;color:var(--muted);font-size:13px}.approval{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500}.approval input{width:19px;height:19px;flex:none;margin-top:3px}.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.layout{grid-template-columns:1fr;padding-inline:12px}.map-layout{grid-template-columns:1fr}.card{padding:20px}.grid{grid-template-columns:1fr}.num-grid{grid-template-columns:1fr 1fr}header{padding:28px 20px 48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">COWORKING OPS LAB · 獨立概念作品</div><h1>讓場地營運多一點時間，<br>少一點重複工作。</h1><p>從場租詢問、容量檢查到回覆草稿，用一個透明、人工把關的流程協助共享工作空間營運。</p><p><span class="badge">3D 空間規劃 · 純前端示範 · 模擬資料</span></p></div></header>
+<main class="wrap layout">
+<section class="card wide"><p class="section">00 / 空間配置</p><h2>選擇場地 · 即時試算</h2><p>點選 3D 區域或下方備用平面圖，也能用鍵盤操作右側場地清單。選擇會帶入容量與預留人數。</p>
+<div class="map-layout"><div><div id="map" aria-label="虛構共享空間平面圖"><div class="fallback-plan" id="fallbackPlan"></div></div><div class="map-legend" id="mapStatus" role="status">平面圖備援可直接使用；3D 載入中。</div></div><div class="room-list" id="roomList"></div></div>
+<div class="row"><button class="secondary" id="rotateLeft" type="button" disabled>↶ 左轉視角</button><button class="secondary" id="rotateRight" type="button" disabled>右轉視角 ↷</button><button class="secondary" id="resetView" type="button" disabled>重設視角</button></div><div class="status" id="roomStatus" aria-live="polite">選擇場地以套用範例容量。</div>
+</section>
+<section class="card"><p class="section">01 / 收到詢問</p><h2>選擇一個示範情境</h2>
+<label for="scenario">詢問類型</label><select id="scenario"><option value="workshop">12 人工作坊</option><option value="meeting">4 人會議</option><option value="event">24 人社群活動</option></select>
+<div id="inquiry" class="inquiry"></div>
+<h3>查核待辦</h3><ol id="checklist" class="checks"></ol><p class="hint">所有情境與容量均為虛構；不代表任何真實場館、價格或營運政策。</p>
+</section>
+<section class="card"><p class="section">02 / 容量檢查</p><h2>這個時段還有位置嗎？</h2>
+<div class="num-grid"><div><label for="capacity">場地容量（人）</label><input type="number" id="capacity" min="1" max="500" value="20"></div><div><label for="reserved">已預留（人）</label><input type="number" id="reserved" min="0" max="500" value="6"></div></div>
+<label for="guests">新詢問人數</label><input type="number" id="guests" min="1" max="500" value="12">
+<div class="status" id="capacityStatus" role="status" aria-live="polite"></div>
+<p class="hint">僅試算容量，不串接真實行事曆，也不會建立訂位。實際日期、設備、費用仍需確認。</p>
+</section>
+<section class="card wide"><p class="section">03 / 草稿與人工把關</p><h2>讓回覆更快，但不自動承諾</h2>
+<label for="reply">可編輯回覆草稿（規則式示範，非真實 AI 推論）</label><textarea id="reply"></textarea>
+<div class="row"><button class="secondary" id="generate">重新產生草稿</button></div>
+<label class="approval"><input id="approved" type="checkbox">我已核對日期、容量、設備與報價（本機示範的人工確認）。</label>
+<div class="row"><button id="download" disabled>匯出草稿 .txt</button><button class="secondary" id="copy" disabled>複製草稿</button></div><div id="notice" class="hint" aria-live="polite"></div>
+</section>
+<section class="card wide"><p class="section">04 / 可衡量的成效</p><h2>假設每週可省多少時間？</h2>
+<div class="num-grid"><div><label for="volume">每週類似詢問（件）</label><input id="volume" type="number" min="0" max="10000" value="25"></div><div><label for="manual">原處理時間（分鐘／件）</label><input id="manual" type="number" min="0" max="480" value="8"></div><div><label for="assisted">輔助後時間（分鐘／件）</label><input id="assisted" type="number" min="0" max="480" value="3"></div></div>
+<div class="grid" style="margin-top:18px" aria-live="polite"><div class="metric"><span>每週原工時</span><strong id="before">—</strong></div><div class="metric"><span>每週輔助後工時</span><strong id="after">—</strong></div><div class="metric"><span>每週差異（節省為正）</span><strong id="saved">—</strong></div></div>
+<p class="hint" id="estimateNote">假設試算，非實測或成效承諾。在正式試行前可先紀錄 10–20 件的實際耗時，再比較人工修正與例外處理時間。</p></section>
+</main>
+<footer class="wrap">獨立作品原型 · Dar / Coworking Ops Lab · 資料僅存在目前網頁，不發送、不存檔；3D 函式庫由固定版本 CDN 載入，無 API 服務。不支援 WebGL 時仍可使用平面圖。匯出由使用者自行操作。此頁非任何共享空間的官方服務。</footer>
+<script>
+'use strict';
+const scenarios={workshop:{guests:12,type:'工作坊',message:'您好！我們想辦 12 人的週末工作坊，希望有投影與桌椅，可以詢問場租嗎？',checks:['確認日期、開始與結束時間','確認投影設備、桌椅配置及進場時間','確認費用、付款與取消規則']},meeting:{guests:4,type:'會議',message:'您好，我們想找 4 人開會的空間，預計使用兩小時，是否有網路和插座？',checks:['確認會議時段與私密性','確認 Wi-Fi、插座與設備','確認費用及預約方式']},event:{guests:24,type:'社群活動',message:'您好！我們想辦一場約 24 人的社群交流活動，可能需要麥克風及活動前佈置。',checks:['確認活動性質、日期及參與人數','確認音響設備、佈置與場地規範','確認費用、超時安排與取消規則']}};
+const el=id=>document.getElementById(id);
+const rooms=[{id:'studio',name:'工作坊教室',capacity:20,reserved:6,x:-3,z:-2,w:5,d:3.5,color:'#519f8a'},{id:'meeting',name:'小型會議室',capacity:6,reserved:2,x:3,z:-2,w:4.5,d:3.5,color:'#7ea4d1'},{id:'lounge',name:'開放交流區',capacity:14,reserved:4,x:-3,z:2.3,w:5,d:3.5,color:'#deb475'},{id:'event',name:'多功能活動區',capacity:32,reserved:8,x:3,z:2.3,w:4.5,d:3.5,color:'#bc8ed3'}];
+let selectedRoom=null;
+function selectRoom(id){const r=rooms.find(x=>x.id===id);if(!r)return;selectedRoom=id;el('capacity').value=r.capacity;el('reserved').value=r.reserved;el('roomStatus').textContent=r.name+'｜模擬容量 '+r.capacity+' 人，已預留 '+r.reserved+' 人。';document.querySelectorAll('[data-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===id)));drawCapacity();generate();window.renderRoomSelection?.(id)}
+function makeRooms(){for(const r of rooms){for(const container of ['roomList','fallbackPlan']){const b=document.createElement('button');b.className='room-choice';b.type='button';b.dataset.room=r.id;b.setAttribute('aria-pressed','false');b.textContent=r.name+' · '+(r.capacity-r.reserved)+' 位可用';b.addEventListener('click',()=>selectRoom(r.id));el(container).appendChild(b)}}}
+
+function number(id){const e=el(id),v=Number(e.value);return e.value!==''&&e.validity.valid&&Number.isInteger(v)?v:null}
+function capacity(){const c=number('capacity'),r=number('reserved'),g=number('guests');if([c,r,g].includes(null)||r>c)return null;return {remaining:c-r,guests:g,ok:c-r>=g}}
+function invalidate(){el('approved').checked=false;updateApproval();el('notice').textContent=''}
+function updateApproval(){const valid=!!capacity()&&el('reply').value.trim()!=='';el('download').disabled=!(valid&&el('approved').checked);el('copy').disabled=el('download').disabled}
+function drawCapacity(){const a=capacity(),n=el('capacityStatus');n.classList.toggle('warn',!a||!a.ok);n.textContent=!a?'請修正數字：已預留人數不得超過容量。':a.ok?'容量暫足：剩餘 '+a.remaining+' 位，符合 '+a.guests+' 人需求。':'容量不足：剩餘 '+a.remaining+' 位，尚缺 '+(a.guests-a.remaining)+' 位。';}
+function generate(){const s=scenarios[el('scenario').value],a=capacity();const line=!a?'人數及容量資訊需再確認。':a.ok?'依目前模擬容量試算，'+a.guests+' 人的需求暫時可容納；仍須確認實際空間與時段。':'依目前模擬容量，暫不符合 '+a.guests+' 人需求，建議確認其他時段或場地。';el('reply').value='您好，謝謝您詢問'+s.type+'場地！\n\n'+line+'\n\n為了提供合適的方案，想再請您提供預計日期、詳細使用時間及設備需求。確認後我們會回覆可用時段、場租費用與相關規則。\n\n謝謝，期待有機會協助您的活動！';invalidate()}
+function scenario(){const s=scenarios[el('scenario').value];el('guests').value=s.guests;el('inquiry').textContent=s.message;el('checklist').replaceChildren(...s.checks.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));drawCapacity();generate()}
+function estimate(){const v=number('volume'),m=number('manual'),a=number('assisted');if([v,m,a].includes(null)){for(const id of ['before','after','saved'])el(id).textContent='—';return}const f=x=>(x/60).toFixed(1)+' 小時';el('before').textContent=f(v*m);el('after').textContent=f(v*a);el('saved').textContent=f(v*(m-a))}
+el('scenario').addEventListener('change',scenario);for(const id of ['capacity','reserved','guests'])el(id).addEventListener('input',()=>{drawCapacity();generate()});el('generate').addEventListener('click',generate);el('reply').addEventListener('input',invalidate);el('approved').addEventListener('change',updateApproval);for(const id of ['volume','manual','assisted'])el(id).addEventListener('input',estimate);
+el('download').addEventListener('click',()=>{if(el('download').disabled)return;const u=URL.createObjectURL(new Blob([el('reply').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='coworking-reply-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);el('notice').textContent='已準備下載；沒有寄出訊息。'});
+el('copy').addEventListener('click',async()=>{if(el('copy').disabled)return;try{await navigator.clipboard.writeText(el('reply').value);el('notice').textContent='已複製；沒有寄出訊息。'}catch{el('notice').textContent='此瀏覽器限制剪貼簿，請手動選取草稿或下載。'}});
+scenario();estimate();makeRooms();selectRoom('studio');
+</script>
+<script type="module">
+const map=document.getElementById('map'),status=document.getElementById('mapStatus');
+let renderer;
+try {
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9eee8);
+  const camera=new THREE.PerspectiveCamera(43,1,.1,100);
+  renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.domElement.setAttribute('aria-label','互動 3D 平面圖；可由場地清單鍵盤選擇');
+  scene.add(new THREE.HemisphereLight(0xffffff,0x7f8276,2.0));const sunlight=new THREE.DirectionalLight(0xffffff,2.0);sunlight.position.set(4,12,7);scene.add(sunlight);
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(12,.16,9.4),new THREE.MeshStandardMaterial({color:0xc6cfbd}));floor.position.y=-.11;scene.add(floor);
+  const areas=[],materials=new Map();
+  for(const r of rooms){
+    const group=new THREE.Group();group.position.set(r.x,0,r.z);scene.add(group);
+    const material=new THREE.MeshStandardMaterial({color:r.color,roughness:.85,emissive:0x000000});materials.set(r.id,material);
+    const slab=new THREE.Mesh(new THREE.BoxGeometry(r.w,.20,r.d),material);slab.position.y=.05;slab.userData.room=r.id;group.add(slab);areas.push(slab);
+    const wallMat=new THREE.MeshStandardMaterial({color:0xf1f3ed});
+    for(const [x,z,w,d] of [[0,-r.d/2,r.w,.10],[-r.w/2,0,.10,r.d]]){const wall=new THREE.Mesh(new THREE.BoxGeometry(w,1.05,d),wallMat);wall.position.set(x,.57,z);group.add(wall)}
+    const tableCount=r.id==='event'?4:r.id==='studio'?3:r.id==='meeting'?1:2;
+    for(let i=0;i<tableCount;i++){const tx=(i-(tableCount-1)/2)*((r.w-.9)/Math.max(tableCount,1));const desk=new THREE.Mesh(new THREE.BoxGeometry(.85,.18,1.2),new THREE.MeshStandardMaterial({color:0xfff7df}));desk.position.set(tx,.50,0);group.add(desk);desk.userData.room=r.id;areas.push(desk);for(const chairZ of [-.85,.85]){const seat=new THREE.Mesh(new THREE.BoxGeometry(.42,.35,.42),new THREE.MeshStandardMaterial({color:0x48565b}));seat.position.set(tx,.32,chairZ);group.add(seat);}}
+  }
+  let angle=Math.PI/4;
+  function draw(){camera.position.set(Math.sin(angle)*13,12,Math.cos(angle)*13);camera.lookAt(0,0,0);renderer.render(scene,camera)}
+  function resize(){const w=Math.max(map.clientWidth,200),h=Math.max(300,Math.min(420,w*.68));renderer.setSize(w,h,false);renderer.domElement.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix();draw()}
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('click',ev=>{const box=renderer.domElement.getBoundingClientRect();pointer.x=((ev.clientX-box.left)/box.width)*2-1;pointer.y=-((ev.clientY-box.top)/box.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(areas,false)[0];if(hit)selectRoom(hit.object.userData.room)});
+  document.getElementById('fallbackPlan').hidden=true;document.getElementById('fallbackPlan').style.display='none';map.appendChild(renderer.domElement);new ResizeObserver(resize).observe(map);
+  window.renderRoomSelection=(id)=>{for(const [key,mat] of materials)mat.emissive.setHex(key===id?0x2b6650:0x000000);draw()};
+  for(const [id,delta] of [['rotateLeft',-.45],['rotateRight',.45],['resetView',0]]){const b=document.getElementById(id);b.disabled=false;b.addEventListener('click',()=>{angle=delta?angle+delta:Math.PI/4;draw()})}
+  resize();window.renderRoomSelection(selectedRoom);status.textContent='3D 空間圖已載入；點選空間區域或使用右側清單。所有配置均為虛構。';
+} catch {renderer?.dispose();status.textContent='3D 無法載入（網路或 WebGL 不支援）；可繼續使用平面圖和所有營運功能。'}
+</script>
+</body></html>
