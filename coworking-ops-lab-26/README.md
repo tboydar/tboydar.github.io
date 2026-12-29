@@ -6,6 +6,7 @@
 
 ## 內容
 - index.html：單一檔案，3D 以固定版本 Three.js 0.170.0 CDN 載入；CDN 或 WebGL 不可用時改用分樓層平面圖，所有營運功能仍可使用。
+- og.png：1200×630 分享預覽圖，由新版首屏產生。
 - screens/：desktop-hero.png、desktop-floor4.png、mobile-hero.png、fallback.png，以及 collaplay.com 參考截圖 ref-collaplay-*.png。
 
 ## 操作
@@ -31,4 +32,4 @@
 2F 入園走廊是入口樓層，不列入場地租借試算。
 
 ## 發布
-已發布於 https://tboydar.github.io/coworking-ops-lab-26/ 。
+已發布於 https://tboydar.github.io/coworking-ops-lab-26/ （含 og.png）。
